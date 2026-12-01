@@ -13,7 +13,8 @@
   --desktop-border: var(--desktop-fills-secondary);
   --desktop-menu: #f8f8f8;
   --desktop-label: var(--desktop-text-primary);
-  --desktop-sidebar-row-height: 28px;
+  --desktop-sidebar-row-height: 24px;
+  --desktop-sidebar-heading-height: 19px;
   --desktop-sidebar-row-radius: 5px;
   --desktop-sidebar-inset: 8px;
   --desktop-sidebar-group-gap: 16px;
@@ -110,7 +111,7 @@
 }
 .desktop-sidebar-heading {
   justify-content: space-between;
-  min-height: 16px;
+  min-height: var(--desktop-sidebar-heading-height);
   margin-bottom: 4px;
   color: var(--desktop-text-secondary);
   font-size: var(--desktop-caption);

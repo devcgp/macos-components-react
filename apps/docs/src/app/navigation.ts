@@ -1,3 +1,4 @@
+import { isComponentAvailable } from './component-release'
 import { componentDocs, slug, topicGroups } from './catalog'
 import { localizeTitle, type Locale } from './locale'
 
@@ -32,6 +33,7 @@ const supplementalCategories: Record<string, string> = {
   'settings-group': 'system-experiences',
 }
 const topicOverrides: Record<string, string> = { 'inspector-panel': 'panels' }
+const availableComponents = componentDocs.filter(doc => isComponentAvailable(doc.id))
 const topicFor = (doc: (typeof componentDocs)[number]) => topicOverrides[doc.id] ?? doc.reference
 
 // Detailed component guides include dedicated interactive examples.
@@ -47,12 +49,12 @@ function componentCategory(title: string, titleZh: string, topics: string[]) {
     const topicId = slug(title)
     return {
       id: topicId, title,
-      pages: componentDocs.filter(doc => topicFor(doc) === topicId).map(doc => ({
+      pages: availableComponents.filter(doc => topicFor(doc) === topicId).map(doc => ({
         ...componentPage(doc.id, doc.title), keywords: [title],
       })),
     }
   })
-  const supplemental = componentDocs.filter(doc => supplementalCategories[doc.id] === id)
+  const supplemental = availableComponents.filter(doc => supplementalCategories[doc.id] === id)
   return { id, title, titleZh, items, supplemental: supplemental.map(doc => componentPage(doc.id, doc.title)) }
 }
 
@@ -118,12 +120,10 @@ export const navigation = [
     { ...designPrinciples, children: [...(designPrinciples.children ?? []), tokens] },
   ]),
   topicSection('patterns', '交互模式', { id: 'interaction-patterns', title: 'Interaction Patterns', titleZh: '常用交互' }),
-  group('components', 'Components', '界面组件', componentInventory.map(category =>
-    group(category.id, category.title, category.titleZh, [
-      ...category.items.flatMap(item => item.pages),
-      ...category.supplemental,
-    ]),
-  )),
+  group('components', 'Components', '界面组件', componentInventory.flatMap(category => {
+    const pages = [...category.items.flatMap(item => item.pages), ...category.supplemental]
+    return pages.length ? [group(category.id, category.title, category.titleZh, pages)] : []
+  })),
   topicSection('inputs', '输入方式', { id: 'input-methods', title: 'Input Methods', titleZh: '输入方法' }),
 
 ]

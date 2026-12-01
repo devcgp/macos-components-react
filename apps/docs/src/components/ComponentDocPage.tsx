@@ -1,4 +1,4 @@
-import { documentHref } from '../app/document-urls'
+import { documentHref, markdownDocumentHref } from '../app/document-urls'
 import ComponentDocumentationLayout from '../layouts/ComponentDocumentationLayout'
 import { createContext, isValidElement, Suspense, useContext, useState, type ReactNode } from 'react'
 import ReactMarkdown, { defaultUrlTransform, type Components } from 'react-markdown'
@@ -63,7 +63,10 @@ export default function ComponentDocPage({ id, markdown, hash }: { id: string; m
   return <article className="markdown" data-component={id}>
     <ComponentId.Provider value={id}>
       <ComponentDocumentationLayout markdown={markdown} hash={hash} render={source =>
-        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents} urlTransform={url => defaultUrlTransform(documentHref(url, locale))}>{source}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents} urlTransform={url => {
+            const href = markdownDocumentHref(url, locale)
+            return href === undefined ? undefined : defaultUrlTransform(href)
+          }}>{source}</ReactMarkdown>
       }/>
     </ComponentId.Provider>
   </article>

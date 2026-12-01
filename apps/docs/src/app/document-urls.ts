@@ -1,3 +1,5 @@
+import { componentDocs } from './catalog'
+import { isComponentAvailable } from './component-release'
 import type { Locale } from './locale'
 
 export const documentStart = '/desktop/getting-started/introduction'
@@ -30,4 +32,11 @@ export function documentHref(href: string, locale: Locale) {
   if (!route || !/^\/(?:en\/)?(?:desktop|tahoe)(?:\/|$)/.test(route)) return href
   const path = documentPath(route)
   return (locale === 'en' ? '/en' + path : path) + suffix
+}
+
+export function markdownDocumentHref(href: string, locale: Locale) {
+  const localized = documentHref(href, locale)
+  const path = documentPath(localized.split(/[?#]/)[0])
+  const id = path.startsWith('/desktop/') ? path.slice('/desktop/'.length) : ''
+  return componentDocs.some(doc => doc.id === id) && !isComponentAvailable(id) ? undefined : localized
 }
