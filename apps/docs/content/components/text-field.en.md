@@ -56,7 +56,7 @@ The field uses one visual size, **Regular**. The native numeric `size` attribute
 | Text size | `13px` | `--desktop-regular-type` |
 | Label/input gap | `8px` | `--desktop-gap` |
 
-These measurements describe the current project's CSS/web implementation, not verified measurements from an official Apple macOS 26 Figma asset. Do not invent Mini/Small/Large variants.
+These measurements describe the current project's CSS/web implementation, not verified measurements from an official Apple macOS 27 Figma asset. Do not invent Mini/Small/Large variants.
 
 ## Variants
 
@@ -220,7 +220,7 @@ Validation text and submit button are application-level example content, not Tex
 
 Import `@cgpdesktopui/ui/styles.css` and render within a `data-theme="desktop"` container. The root `.dark` class controls the site theme. Live Preview cards follow it by default and use `data-appearance` when a card's theme is selected.
 
-**Source classification:** dimensions derive from the current web CSS and third-party comparisons; there is no verified measurement of the official Apple macOS 26 Figma component.
+**Source classification:** dimensions derive from the current web CSS and third-party comparisons; there is no verified measurement of the official Apple macOS 27 Figma component.
 
 Review background/border contrast, disabled legibility, focus ring, long translated labels, narrow layout and overflow. CSS changes should reuse Desktop semantic tokens, not introduce hard-coded color values.
 

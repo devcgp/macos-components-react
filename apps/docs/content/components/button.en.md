@@ -6,9 +6,7 @@
 
 ## Overview
 
-Buttons trigger a discrete action, such as saving a change, confirming a dialog, or deleting an item. Use a clear, action-oriented label. For persistent on/off choices, use a Switch or Checkbox instead.
-
-In this project, `Button` is a web implementation inspired by macOS. It is **not** an Apple-native control, and its geometry should not be described as an officially verified Apple specification.
+Use Button for actions such as Save, Cancel, or Delete.
 
 ## Anatomy
 
@@ -31,9 +29,9 @@ The current `size` prop supports the following five values:
 | --- | ---: | --- | --- | --- |
 | `mini` | 16px | 4px | 7px | 10px |
 | `small` | 20px | 5px | 10px | 11px |
-| `regular` | 24px | 6px | 16px | Project regular typography |
-| `large` | 28px | Pill (`999px`) | 16px | Project regular typography |
-| `xl` | 36px | Pill (`999px`) | 16px | Project regular typography |
+| `regular` | 24px | 6px | 16px | 13px |
+| `large` | 28px | Pill (`999px`) | 16px | 13px |
+| `xl` | 36px | Pill (`999px`) | 16px | 13px |
 
 **Default size** is Medium, exposed as `size="regular"` in the Button API. Dimensions describe current CSS px values, not official Apple measurements. Button width is content-dependent; no fixed width prop is defined.
 
@@ -174,7 +172,21 @@ export function ButtonVariants() {
 
 Source files: `packages/ui/src/components/button.tsx`, `packages/ui/src/styles/desktop-tokens.css`, `docs/design.md`, and `docs/tokens.md`.
 
-**Source classification:** Button dimensions and visual properties are third-party-inspired / project-defined Web implementations, not Apple-verified macOS 26 component metrics.
+The table below records independent AppKit measurements. The remaining appearance values describe the current web implementation.
+
+### Native comparison · AppKit Push
+
+The sample is an `NSButton` on macOS 27.2.1 (26B131) with the `push` bezel and a `Save` label. Fitting heights for `mini / small / regular / large` are **16 / 20 / 24 / 28 pt** in both appearances, matching the numeric heights of the four web sizes. The CGP `xl` size is pending a matching native sample.
+
+#### Regular
+
+| Check | Current CGP CSS | macOS 27 baseline |
+| --- | --- | --- |
+| Layout height | 24 CSS px | 24 pt fitting height, 54 pt fitting width |
+| Visible corners | 6 CSS px radius | Pending |
+| Horizontal padding | 16 CSS px per side | Pending |
+| Label | 13 CSS px nominal font size | 13 pt configured font size, rendered baseline pending |
+| Color | Neutral and accent roles in light and dark | Native state and background comparison pending |
 
 ## References
 

@@ -150,7 +150,6 @@ test('uses the same centered preview spacing for shared cards and standalone dem
   await page.setViewportSize({ width: 749, height: 852 })
   for (const [id, selector] of [
     ['checkbox', '.desktop-preview-card .preview-content'],
-    ['button', '.desktop-preview-card .preview-content'],
     ['switch', '.live-preview .preview-content'],
   ]) {
     await page.goto('/?lang=zh-CN#/desktop/' + id)

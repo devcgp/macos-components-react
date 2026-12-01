@@ -7,7 +7,7 @@
 | 状态 | 结果 |
 | --- | --- |
 | Complete | 42 个现有控件对应 42 个独立文档路由。每个路由包含简体中文和英文 Markdown，各有统一的 12 个章节及实际 React 预览。 |
-| Needs Improvement | Button 已在本地验证多卡片、独立主题、Preview / Code 和代码高亮。其他控件按批次接入共享预览。具体控件的无障碍、视觉与 macOS 26 UI Kit 规格仍需逐项核对。 |
+| Needs Improvement | Button 已在本地验证多卡片、独立主题、Preview / Code 和代码高亮。其他控件按批次接入共享预览。具体控件的无障碍、视觉与 macOS 27 UI Kit 规格仍需逐项核对。 |
 | Missing | 导航清单仍有 36 个 HIG 控件主题缺少实现或文档。见[导航迁移清单](navigation-migration.md)。 |
 
 `Radio` 已在组件包公开导出，本轮为它补上 `#/desktop/radio` 文档与示例。`ProgressIndicator` 和 `Progress` 指向同一实现，沿用 `#/desktop/progress-indicator` 并在 API 章节记录两个导出名。

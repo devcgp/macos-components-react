@@ -213,7 +213,7 @@ Notes 标题、渐变背景与选中内容由示例组合。宽度引用 `--desk
 
 - 全站外观由根元素的 `.dark` 设置。卡片使用 `data-theme="desktop"` 与 `data-appearance` 独立切换主题，保留选中与折叠状态。
 - `--desktop-sidebar-surface` 使用 Vibrant Fills 语义色；此处为 Web 实现，不应宣传为 Apple 官方原生材质参数。
-- 本组件尺寸及外观属于项目 Web 设计规范/第三方参考，不是已验证的 Apple macOS 26 官方逐像素尺寸。
+- 本组件尺寸及外观属于项目 Web 设计规范/第三方参考，不是已验证的 Apple macOS 27 官方逐像素尺寸。
 
 ## References
 

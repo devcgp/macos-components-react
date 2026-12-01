@@ -4,7 +4,7 @@ export const componentHeadings = [
 ] as const
 
 export const documentationTabs = [
-  { id: 'overview', label: 'Overview', zh: '概览', sections: ['Overview', 'Anatomy', 'Live Preview'] },
+  { id: 'overview', label: 'Overview', zh: '概览', sections: ['Overview', 'Live Preview', 'Anatomy'] },
   { id: 'examples', label: 'Examples', zh: '示例', sections: ['Sizes', 'Variants', 'States'] },
   { id: 'guidelines', label: 'Guidelines', zh: '指南', sections: ['Behavior', 'Design Specifications', 'References'] },
   { id: 'accessibility', label: 'Accessibility', zh: '辅助功能', sections: ['Accessibility'] },
