@@ -60,7 +60,7 @@ const markdownComponents: Components = { h1:()=>null, h2: SectionHeading, pre: M
 
 export default function ComponentDocPage({ id, markdown, hash }: { id: string; markdown: string; hash: string }) {
   const { locale } = useLocale()
-  return <article className="markdown">
+  return <article className="markdown" data-component={id}>
     <ComponentId.Provider value={id}>
       <ComponentDocumentationLayout markdown={markdown} hash={hash} render={source =>
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents} urlTransform={url => defaultUrlTransform(documentHref(url, locale))}>{source}</ReactMarkdown>

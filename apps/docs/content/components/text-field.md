@@ -56,7 +56,7 @@ Text Field 是 macOS 风格的**单行纯文本输入控件**，用于编辑文�
 | 正文字号 | `13px` | `--desktop-regular-type` |
 | 标签与输入间距 | `8px` | `--desktop-gap` |
 
-以上为项目当前 CSS/Web 规范，不宣称直接测量自 Apple 官方 macOS 26 Figma 节点。不要为 Mini/Small/Large 创建假的组件变体。
+以上为项目当前 CSS/Web 规范，不宣称直接测量自 Apple 官方 macOS 27 Figma 节点。不要为 Mini/Small/Large 创建假的组件变体。
 
 ## Variants
 

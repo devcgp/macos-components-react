@@ -6,9 +6,7 @@
 
 ## Overview
 
-按钮用于触发保存、确认或删除等单次操作。标签应直接说明操作。持续的开关或选中状态使用 Switch 或 Checkbox。
-
-项目中的 `Button` 是参考 macOS 的网页实现。以下尺寸和视觉参数为项目实现值，尚未经 Apple 官方 macOS 26 UI Kit 验证。
+Button 用于保存、取消或删除等单次操作。
 
 ## Anatomy
 
@@ -27,9 +25,9 @@
 | --- | ---: | --- | ---: | --- |
 | `mini` | 16px | 4px | 7px | 10px |
 | `small` | 20px | 5px | 10px | 11px |
-| `regular` | 24px | 6px | 16px | 项目常规字号 |
-| `large` | 28px | 胶囊形（999px） | 16px | 项目常规字号 |
-| `xl` | 36px | 胶囊形（999px） | 16px | 项目常规字号 |
+| `regular` | 24px | 6px | 16px | 13px |
+| `large` | 28px | 胶囊形（999px） | 16px | 13px |
+| `xl` | 36px | 胶囊形（999px） | 16px | 13px |
 
 默认展示 Medium，对应 Button API 的 `size="regular"`。表中数值为当前 CSS 像素值。按钮宽度由内容决定。
 
@@ -155,7 +153,21 @@ export function ButtonVariants() {
 | 动效 | `--desktop-control-transition`，支持减少动态效果偏好 |
 | 材质 | CSS 表面与颜色近似 |
 
-来源为现有组件代码、样式、[设计规范](/downloads/design.md)和 [Desktop Tokens](#/desktop/tokens)。几何与视觉处理参考第三方资料及项目网页实现。
+来源为现有组件代码、样式、[设计规范](/downloads/design.md)和 [Desktop Tokens](#/desktop/tokens)。下表补充独立的 AppKit 实测证据，其他外观规格来自现有网页实现。
+
+### 原生对照 · AppKit Push
+
+样本为 macOS 27.2.1（26B131）的 `NSButton`，使用 `push` 外框样式和 `Save` 标签。浅色与深色的 `mini / small / regular / large` 拟合高度均为 **16 / 20 / 24 / 28 pt**，与网页四档 CSS 高度数值一致。CGP 的 `xl` 尚未建立对应样本。
+
+#### Regular
+
+| 检查项 | 当前 CGP CSS | macOS 27 原生基准 |
+| --- | --- | --- |
+| 布局高度 | 24 CSS px | 拟合高度 24 pt，拟合宽度 54 pt |
+| 可见轮廓圆角 | 6 CSS px | 待测 |
+| 横向内边距 | 单侧 16 CSS px | 待测 |
+| 标签 | 标称字号 13 CSS px | 配置字号 13 pt，渲染基线待测 |
+| 配色 | 浅深色下的中性与强调语义色 | 待按状态与背景对照 |
 
 ## References
 

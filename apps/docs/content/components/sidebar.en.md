@@ -212,7 +212,7 @@ The example composes the Notes title, system-color gradient and selection output
 
 - The root `.dark` class controls the site appearance. Cards use `data-theme="desktop"` and `data-appearance` for local appearance while keeping selection and group state.
 - `--desktop-sidebar-surface` uses Vibrant Fills semantic colors. This is a web approximation, not an Apple-certified native material specification.
-- The current geometry comes from project Web conventions and third-party references, not validated pixel-perfect Apple macOS 26 measurements.
+- The current geometry comes from project Web conventions and third-party references, not validated pixel-perfect Apple macOS 27 measurements.
 
 ## References
 

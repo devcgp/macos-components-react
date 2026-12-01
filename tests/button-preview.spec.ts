@@ -124,3 +124,17 @@ test('follows global appearance while keeping card views and copy actions indepe
   await expect(variants.getByRole('tab', { name: 'Code', exact: true })).toHaveAttribute('aria-selected', 'true')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
+
+test('puts the compact Button preview ahead of Anatomy', async ({ page }) => {
+  await page.goto('/?lang=en#/desktop/button')
+  const overview = page.getByRole('tabpanel', { name: 'Overview', exact: true })
+  const headings = overview.getByRole('heading', { level: 2 })
+  await expect(headings).toHaveText(['Overview', 'Live Preview', 'Anatomy'])
+  const sizes = overview.getByRole('region', { name: 'Button Sizes', exact: true })
+  const panel = sizes.locator('.preview-content')
+  await expect(panel).toHaveCSS('padding-block-start', '48px')
+  await expect(panel).toHaveCSS('padding-block-end', '48px')
+  await expect(panel).toHaveCSS('justify-content', 'center')
+  await sizes.getByRole('tab', { name: 'Code', exact: true }).click()
+  await expect(sizes.getByRole('button', { name: 'Copy code' })).toBeVisible()
+})
