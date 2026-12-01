@@ -9,9 +9,7 @@
 
 ## Overview
 
-Sidebar 用于在 macOS 风格的桌面 Web 应用中组织分组导航，例如照片图库、文件夹、收藏集和设置类别。它在主内容区域之外提供稳定的导航上下文，通过分组标题展开或折叠下级项目，并高亮当前项目。当前实现为**受控导航组件**，不直接管理业务路由或内容页面。
-
-适用：窗口侧栏、媒体管理、文件目录、分组导航。不适用：需要复杂树形多层级、拖放排序或移动端抽屉的场景；这些行为并未内置。
+Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应用提供当前选中项并处理导航。
 
 ## Anatomy
 
@@ -51,12 +49,12 @@ Sidebar 用于在 macOS 风格的桌面 Web 应用中组织分组导航，例如
 | 项目 | 当前值 | 来源 |
 | --- | --- | --- |
 | 默认侧栏宽度 Token | `220px` | `--desktop-sidebar-width`，由父窗口布局使用 |
-| 导航项目最小行高 | `28px` | `--desktop-sidebar-row-height` |
+| 导航项目最小行高 | `24px` | `--desktop-sidebar-row-height` |
 | 导航行圆角 | `5px` | `--desktop-sidebar-row-radius` |
 | 侧栏内边距 / 行水平内边距 | `8px` | `--desktop-sidebar-inset` |
 | 分组间距 | `16px` | `--desktop-sidebar-group-gap` |
 | 图标占位宽度 | `16px` | `.desktop-sidebar-icon` |
-| 分组标题最小高度 | `16px` | `.desktop-sidebar-heading` |
+| 分组标题最小高度 | `19px` | `--desktop-sidebar-heading-height` |
 | 分组标题与项目间距 | `4px` | `.desktop-sidebar-heading` |
 
 `220px` 是父窗口的默认参考宽度。示例以 Token 设定宽度并限制为容器可用宽度；窗口卡片空间不足时允许内容换行。
@@ -213,11 +211,17 @@ Notes 标题、渐变背景与选中内容由示例组合。宽度引用 `--desk
 
 - 全站外观由根元素的 `.dark` 设置。卡片使用 `data-theme="desktop"` 与 `data-appearance` 独立切换主题，保留选中与折叠状态。
 - `--desktop-sidebar-surface` 使用 Vibrant Fills 语义色；此处为 Web 实现，不应宣传为 Apple 官方原生材质参数。
-- 本组件尺寸及外观属于项目 Web 设计规范/第三方参考，不是已验证的 Apple macOS 27 官方逐像素尺寸。
+
+### 原生对照 · AppKit 来源列表
+
+macOS 27.2.1（26B131）样本使用 `NSTableView.Style.sourceList`，包含一个分组标题与两个导航项。浅色和深色下，`rect(ofRow:)` 测得标题行 **19 pt**、导航行 **24 pt**，选中行同为 24 pt。CGP 对应的最小高度为 19 和 24 CSS px。
+
+选中态轮廓与配色、图标尺寸、缩进、圆角和分组间距仍待渲染对照。在项目根目录运行 `xcrun swift packages/ui/tools/native/measure-sidebar.swift light` 或传入 `dark` 可复测行高。
 
 ## References
 
 - [Apple HIG · Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)
+- [AppKit · NSTableView.Style.sourceList](https://developer.apple.com/documentation/appkit/nstableview/style-swift.enum/sourcelist)
 - [Designing for macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos)
 - [Apple Design Resources](https://developer.apple.com/design/resources/)
 - [第三方 macOS Components 参考](https://github.com/tamnguyenvan/macos-components)

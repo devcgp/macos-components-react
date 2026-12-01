@@ -1,3 +1,4 @@
+import { isComponentAvailable } from '../app/component-release'
 import { useState } from 'react'
 import { Button, Checkbox, InspectorPanel, SearchField, Slider, Switch, Table, TextField, Toolbar, Window } from '@cgpdesktopui/ui'
 import { documentHref, documentStart } from '../app/document-urls'
@@ -52,7 +53,7 @@ export default function LandingPage({ locale }: { locale: Locale }) {
   const tokenCode = '--desktop-accent: var(--desktop-accents-blue);'
   const capabilities = [
     { label: tr('组件', 'Components'), detail: tr('表单控件与桌面布局。', 'Form controls and desktop layouts.'), route: '/desktop/button',
-      preview: <><Button disabled>{tr('保存', 'Save')}</Button><Checkbox label={tr('显示网格', 'Show grid')} defaultChecked/></> },
+      preview: <><Button disabled>{tr('保存', 'Save')}</Button>{isComponentAvailable('checkbox') && <Checkbox label={tr('显示网格', 'Show grid')} defaultChecked/>}</> },
     { label: tr('设计基础', 'Foundations'), detail: tr('色彩、排版与材质。', 'Color, typography, and materials.'), route: '/desktop/foundations/color',
       preview: <><strong className="landing-type-sample">Aa</strong><span className="landing-color-dot"/></> },
     { label: tr('设计 Tokens', 'Design Tokens'), detail: tr('用于实现主题和控件的共享参数。', 'Shared values for themes and controls.'), route: '/desktop/tokens',
@@ -64,7 +65,7 @@ export default function LandingPage({ locale }: { locale: Locale }) {
     { name: 'Button', route: 'button', detail: tr('默认、强调与禁用状态。', 'Default, accent, and disabled states.'),
       preview: <><Button>{tr('取消', 'Cancel')}</Button><Button variant="accent">{tr('继续', 'Continue')}</Button><Button disabled>{tr('不可用', 'Unavailable')}</Button></> },
     { name: 'Checkbox', route: 'checkbox', detail: tr('按空格切换独立选项。', 'Toggle independent options with Space.'),
-      preview: <><Checkbox label={tr('显示网格', 'Show grid')} defaultChecked/><Checkbox label={tr('显示标尺', 'Show rulers')}/></> },
+      preview: <>{isComponentAvailable('checkbox') && <Checkbox label={tr('显示网格', 'Show grid')} defaultChecked/>}<Checkbox label={tr('显示标尺', 'Show rulers')}/></> },
     { name: 'Text Field', route: 'text-field', detail: tr('编辑带标签的文本字段。', 'Edit a labeled text field.'),
       preview: <TextField label={tr('图库名称', 'Library name')} defaultValue={tr('照片图库', 'Photo Library')}/> },
     { name: 'Switch', route: 'switch', detail: tr('切换应用偏好。', 'Toggle an application preference.'),
@@ -113,13 +114,13 @@ export function App() {
       <section className="landing-section" aria-labelledby="landing-components">
         <h2 id="landing-components">{tr('试用组件', 'Try the components')}</h2>
         <div className="landing-gallery">
-          {demos.map(({ name, route, detail, preview }) => <article key={route}>
+          {demos.filter(demo => isComponentAvailable(demo.route)).map(({ name, route, detail, preview }) => <article key={route}>
             <div className="landing-stage">{preview}</div>
             <div className="landing-gallery-copy"><h3><a href={href('/desktop/' + route)}>{name}</a></h3><p>{detail}</p></div>
           </article>)}
         </div>
       </section>
-      <section className="landing-section" aria-labelledby="landing-showcase">
+      {['toolbar', 'table', 'inspector-panel', 'search-field'].every(isComponentAvailable) && <section className="landing-section" aria-labelledby="landing-showcase">
         <div className="landing-showcase-card">
           <h2 id="landing-showcase">{tr('桌面界面示例', 'Desktop interface example')}</h2>
           <p>{tr('在一个窗口中组合工具栏、内容表格和检查器。', 'Combine a toolbar, content table, and inspector in one window.')}</p>
@@ -138,7 +139,7 @@ export function App() {
           </Window>
           <p><a href={href('/desktop/patterns/file-management')}>{tr('查看文件管理模式', 'Explore file management patterns')}</a></p>
         </div>
-      </section>
+      </section>}
       <section className="landing-section landing-tokens" aria-labelledby="landing-tokens">
         <h2 id="landing-tokens">{tr('设计基础与 Tokens', 'Foundations and design tokens')}</h2>
         <p>{tr('JSON 数据生成 CSS 变量，供组件与主题使用。', 'JSON data generates the CSS variables used by components and themes.')}</p>

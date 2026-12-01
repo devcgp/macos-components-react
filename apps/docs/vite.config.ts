@@ -7,7 +7,10 @@ export default defineConfig(({ mode }) => {
   const gitRef = VERCEL_ENV === 'preview' ? VERCEL_GIT_COMMIT_REF || 'main' : 'main'
   return {
     plugins: [react(), tailwindcss()],
-    define: { __DOCS_GIT_REF__: JSON.stringify(gitRef) },
+    define: {
+      __DOCS_GIT_REF__: JSON.stringify(gitRef),
+      __DOCS_PRODUCTION__: JSON.stringify(VERCEL_ENV === 'production'),
+    },
     server: { host: '127.0.0.1', port: 8897, strictPort: true },
   }
 })

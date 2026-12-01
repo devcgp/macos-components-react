@@ -8,7 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMoon, faSun } from '@fortawesome/free-regular-svg-icons'
 import { faBars, faCodeBranch, faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { Button } from '@cgpdesktopui/ui'
-import { documentHref, documentPath, documentStart, homeHref, isHomePath } from './document-urls'
+import { documentHref, documentPath, documentStart, homeHref, isHomePath, markdownDocumentHref } from './document-urls'
 import { DarkAppearanceContext } from './appearance'
 import { LocaleContext, localizeTitle, readLocale, type Locale } from './locale'
 import { FoundationTokens, foundationTokenSections } from '../components/FoundationTokens'
@@ -71,7 +71,7 @@ export default function App({ landing = false }: { landing?: boolean }) {
   const [search, setSearch] = useState(false)
   const [query, setQuery] = useState('')
   const id = route.replace('/desktop/', '')
-  const doc = componentDocs.find(item => item.id === id)
+  const doc = navigationByHref.has(route) && componentDocs.find(item => item.id === id)
   const index = entries.findIndex(item => item.href === route)
   const entry = entries[index]
   const entryTitle = entry && navigationTitle(entry, locale)
@@ -194,7 +194,10 @@ export default function App({ landing = false }: { landing?: boolean }) {
           <ComponentPage key={locale + id} id={id} hash={hash}/>
         </Suspense>
         : id === 'tokens' ? <DesktopTokensPage/>
-        : markdown ? <article className="markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} components={{h1:()=>null}} urlTransform={url => defaultUrlTransform(documentHref(url, locale))}>{markdown}</ReactMarkdown>
+        : markdown ? <article className="markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} components={{h1:()=>null}} urlTransform={url => {
+            const href = markdownDocumentHref(url, locale)
+            return href === undefined ? undefined : defaultUrlTransform(href)
+          }}>{markdown}</ReactMarkdown>
           {id === 'foundations/color' ? <DesktopColorsPage/> : <FoundationTokens key={id} id={id}/>}
           {id.includes('/') && !id.startsWith('resources/') && <p><a href={hig}>Apple Human Interface Guidelines</a></p>}</article>
         : <article><h1>{tr('未找到页面', 'Page not found')}</h1><p><a href={documentHref(documentStart, locale)}>{tr('前往 Desktop 文档', 'Go to Desktop documentation')}</a></p></article>}

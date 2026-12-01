@@ -9,9 +9,7 @@
 
 ## Overview
 
-Sidebar organizes grouped navigation in a macOS-inspired desktop web application, such as a photo library, folders, collections, or preferences. It keeps navigation alongside the content, lets users expand or collapse groups, and marks the current item. The current component is **controlled**: its parent owns selection and expanded-group state. It does not implement business routing or render the destination page.
-
-Use it for desktop window sidebars and grouped navigation. Nested tree views, drag-and-drop rearrangement, mobile drawers, and resizing are not built in.
+Use Sidebar to navigate grouped collections, folders, or settings categories. The app provides the current selection and handles navigation.
 
 ## Anatomy
 
@@ -49,12 +47,12 @@ The content panel/window wrapper belongs to the **example**, not to the Sidebar 
 | Metric | Current value | Source |
 | --- | --- | --- |
 | Default sidebar-width token | `220px` | `--desktop-sidebar-width`, consumed by a parent layout |
-| Minimum navigation row height | `28px` | `--desktop-sidebar-row-height` |
+| Minimum navigation row height | `24px` | `--desktop-sidebar-row-height` |
 | Row border radius | `5px` | `--desktop-sidebar-row-radius` |
 | Sidebar and row horizontal inset | `8px` | `--desktop-sidebar-inset` |
 | Gap between groups | `16px` | `--desktop-sidebar-group-gap` |
 | Icon column width | `16px` | `.desktop-sidebar-icon` |
-| Group heading minimum height | `16px` | `.desktop-sidebar-heading` |
+| Group heading minimum height | `19px` | `--desktop-sidebar-heading-height` |
 | Heading bottom margin | `4px` | `.desktop-sidebar-heading` |
 
 The parent layout uses `--desktop-sidebar-width` as its 220px reference and limits it to available space. The window example wraps the content when necessary.
@@ -212,11 +210,17 @@ The example composes the Notes title, system-color gradient and selection output
 
 - The root `.dark` class controls the site appearance. Cards use `data-theme="desktop"` and `data-appearance` for local appearance while keeping selection and group state.
 - `--desktop-sidebar-surface` uses Vibrant Fills semantic colors. This is a web approximation, not an Apple-certified native material specification.
-- The current geometry comes from project Web conventions and third-party references, not validated pixel-perfect Apple macOS 27 measurements.
+
+### Native comparison · AppKit source list
+
+The macOS 27.2.1 (26B131) sample uses `NSTableView.Style.sourceList` with a group heading and two navigation rows. `rect(ofRow:)` reports a **19 pt** group heading and **24 pt** navigation rows in both appearances, including the selected row. CGP uses corresponding minimum heights of 19 and 24 CSS px.
+
+Selection outline and colors, icon size, indentation, corner radius, and group spacing are pending rendered comparison. Measurements can be reproduced with `xcrun swift packages/ui/tools/native/measure-sidebar.swift light` or `dark` from the repository root.
 
 ## References
 
 - [Apple HIG · Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)
+- [AppKit · NSTableView.Style.sourceList](https://developer.apple.com/documentation/appkit/nstableview/style-swift.enum/sourcelist)
 - [Designing for macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos)
 - [Apple Design Resources](https://developer.apple.com/design/resources/)
 - [Third-party macOS Components reference](https://github.com/tamnguyenvan/macos-components)

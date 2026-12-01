@@ -55,6 +55,10 @@ pnpm test
 
 使用 `pnpm dev` 编辑 Markdown 时，保存后可看更新。使用 Vite 构建预览时，运行 `pnpm build` 后刷新页面。每次交付附本地预览、生产地址、测试结果及待确认项。若生产仍是上一版，应注明版本。
 
+## 正式站组件发布
+
+组件的实现、中英文文档和实时预览通过本批验收后，将组件 ID 加到 `apps/docs/src/app/component-release.ts`。Vercel 生产构建使用这份清单生成目录、搜索索引、静态页面和站点地图。本地开发与 Vercel 预览使用完整目录。采用 `VERCEL_ENV=production` 构建可在本地验证正式发布范围。
+
 ## 接下来的批次
 
 | 批次 | 控件 | 交付重点 |

@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { documentHref, homeHref } from '../src/app/document-urls'
+import { documentHref, homeHref, markdownDocumentHref } from '../src/app/document-urls'
 import SiteHeader from '../src/components/SiteHeader'
 import LandingPage, { landingMetadata } from '../src/components/LandingPage'
 import type { Locale } from '../src/app/locale'
@@ -47,7 +47,10 @@ function renderPage(page: (typeof navigationPages)[number]['page'], locale: Loca
       <h1>{navigationTitle(page, locale)}</h1>
       <article className="markdown">
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ h1: () => null }}
-          urlTransform={url => defaultUrlTransform(documentHref(url, locale))}>{markdown}</ReactMarkdown>
+          urlTransform={url => {
+            const href = markdownDocumentHref(url, locale)
+            return href === undefined ? undefined : defaultUrlTransform(href)
+          }}>{markdown}</ReactMarkdown>
       </article>
       <nav aria-label={locale === 'en' ? 'Documentation' : '文档导航'}>
         {navigationPages.filter(entry => entry.page.href !== page.href).map(({ page: entry }) =>
