@@ -1,11 +1,11 @@
-/* Size variants from Figma export: explicit data-size, NOT viewport media queries. */
+/* Desktop size scopes. Component geometry follows Glisse 1.0.2. */
 :root, :where([data-theme="desktop"], [data-theme="desktop"] *)[data-size="medium"] {
   --desktop-arrow-button-font-size: 13px;
-  --desktop-button-padding-horizontal: 16px;
+  --desktop-button-padding-horizontal: 14px;
   --desktop-button-radius: var(--desktop-global-radius);
   --desktop-checkboxes-height-checkmark: 8.930000305175781px;
   --desktop-checkboxes-radius: 5.5px;
-  --desktop-checkboxes-width: var(--desktop-radio-button-width);
+  --desktop-checkboxes-width: 20px;
   --desktop-checkboxes-width-checkmark: 9.3100004196167px;
   --desktop-color-well-height: 24px;
   --desktop-color-well-width: 48px;
@@ -24,11 +24,11 @@
   --desktop-fields-inset-right: 8px;
   --desktop-fields-leading-search-glyph: 15px;
   --desktop-global-font-size: 13px;
-  --desktop-global-height: 24px;
-  --desktop-global-radius: 6px;
+  --desktop-global-height: 32px;
+  --desktop-global-radius: 16px;
   --desktop-menu-font-size: 13px;
   --desktop-menu-font-size-symbol: 13px;
-  --desktop-menu-height: 24px;
+  --desktop-menu-height: 32px;
   --desktop-menu-inset-bottom-header: 4px;
   --desktop-menu-inset-left-header: 20px;
   --desktop-menu-inset-top-header: 5px;
@@ -62,16 +62,16 @@
   --desktop-toggle-switch-knob-clicked-width: 50px;
   --desktop-toggle-switch-knob-height: 20px;
   --desktop-toggle-switch-knob-width: 32px;
-  --desktop-toggle-switch-track-height: var(--desktop-global-height);
-  --desktop-toggle-switch-track-width: 54px;
+  --desktop-toggle-switch-track-height: 26px;
+  --desktop-toggle-switch-track-width: 62px;
 }
 :where([data-theme="desktop"], [data-theme="desktop"] *)[data-size="mini"] {
   --desktop-arrow-button-font-size: 11px;
-  --desktop-button-padding-horizontal: 7px;
+  --desktop-button-padding-horizontal: 12px;
   --desktop-button-radius: var(--desktop-global-radius);
   --desktop-checkboxes-height-checkmark: 7.550000190734863px;
   --desktop-checkboxes-radius: 3.5px;
-  --desktop-checkboxes-width: var(--desktop-radio-button-width);
+  --desktop-checkboxes-width: 20px;
   --desktop-checkboxes-width-checkmark: 7.78000020980835px;
   --desktop-color-well-height: 16px;
   --desktop-color-well-width: 32px;
@@ -89,12 +89,12 @@
   --desktop-fields-inset-left: 6px;
   --desktop-fields-inset-right: 6px;
   --desktop-fields-leading-search-glyph: 13px;
-  --desktop-global-font-size: 10px;
-  --desktop-global-height: 16px;
-  --desktop-global-radius: 4px;
+  --desktop-global-font-size: 13px;
+  --desktop-global-height: 28px;
+  --desktop-global-radius: 14px;
   --desktop-menu-font-size: 10px;
   --desktop-menu-font-size-symbol: 11px;
-  --desktop-menu-height: 19px;
+  --desktop-menu-height: 32px;
   --desktop-menu-inset-bottom-header: 2px;
   --desktop-menu-inset-left-header: 14px;
   --desktop-menu-inset-top-header: 3px;
@@ -128,16 +128,16 @@
   --desktop-toggle-switch-knob-clicked-width: 33px;
   --desktop-toggle-switch-knob-height: 13px;
   --desktop-toggle-switch-knob-width: 21px;
-  --desktop-toggle-switch-track-height: var(--desktop-global-height);
-  --desktop-toggle-switch-track-width: 36px;
+  --desktop-toggle-switch-track-height: 26px;
+  --desktop-toggle-switch-track-width: 62px;
 }
 :where([data-theme="desktop"], [data-theme="desktop"] *)[data-size="small"] {
   --desktop-arrow-button-font-size: 13px;
-  --desktop-button-padding-horizontal: 10px;
+  --desktop-button-padding-horizontal: 12px;
   --desktop-button-radius: var(--desktop-global-radius);
   --desktop-checkboxes-height-checkmark: 8.930000305175781px;
   --desktop-checkboxes-radius: 4.5px;
-  --desktop-checkboxes-width: var(--desktop-radio-button-width);
+  --desktop-checkboxes-width: 20px;
   --desktop-checkboxes-width-checkmark: 9.3100004196167px;
   --desktop-color-well-height: 20px;
   --desktop-color-well-width: 40px;
@@ -155,12 +155,12 @@
   --desktop-fields-inset-left: 6px;
   --desktop-fields-inset-right: 6px;
   --desktop-fields-leading-search-glyph: 15px;
-  --desktop-global-font-size: 11px;
-  --desktop-global-height: 20px;
-  --desktop-global-radius: 5px;
+  --desktop-global-font-size: 13px;
+  --desktop-global-height: 28px;
+  --desktop-global-radius: 14px;
   --desktop-menu-font-size: 11px;
   --desktop-menu-font-size-symbol: 11px;
-  --desktop-menu-height: 22px;
+  --desktop-menu-height: 32px;
   --desktop-menu-inset-bottom-header: 3px;
   --desktop-menu-inset-left-header: 18px;
   --desktop-menu-inset-top-header: 4px;
@@ -194,8 +194,8 @@
   --desktop-toggle-switch-knob-clicked-width: 40px;
   --desktop-toggle-switch-knob-height: 16px;
   --desktop-toggle-switch-knob-width: 26px;
-  --desktop-toggle-switch-track-height: var(--desktop-global-height);
-  --desktop-toggle-switch-track-width: 44px;
+  --desktop-toggle-switch-track-height: 26px;
+  --desktop-toggle-switch-track-width: 62px;
 }
 :where([data-theme="desktop"], [data-theme="desktop"] *)[data-size="large"] {
   --desktop-arrow-button-font-size: 13px;
@@ -203,7 +203,7 @@
   --desktop-button-radius: 1000px;
   --desktop-checkboxes-height-checkmark: 11.300000190734863px;
   --desktop-checkboxes-radius: 6.5px;
-  --desktop-checkboxes-width: var(--desktop-radio-button-width);
+  --desktop-checkboxes-width: 20px;
   --desktop-checkboxes-width-checkmark: 11.720000267028809px;
   --desktop-color-well-height: 28px;
   --desktop-color-well-width: 56px;
@@ -221,12 +221,12 @@
   --desktop-fields-inset-left: 8px;
   --desktop-fields-inset-right: 8px;
   --desktop-fields-leading-search-glyph: 15px;
-  --desktop-global-font-size: 13px;
-  --desktop-global-height: 28px;
-  --desktop-global-radius: 7px;
+  --desktop-global-font-size: 14px;
+  --desktop-global-height: 40px;
+  --desktop-global-radius: 20px;
   --desktop-menu-font-size: 13px;
   --desktop-menu-font-size-symbol: 13px;
-  --desktop-menu-height: 24px;
+  --desktop-menu-height: 32px;
   --desktop-menu-inset-bottom-header: 4px;
   --desktop-menu-inset-left-header: 20px;
   --desktop-menu-inset-top-header: 5px;
@@ -260,8 +260,8 @@
   --desktop-toggle-switch-knob-clicked-width: 59px;
   --desktop-toggle-switch-knob-height: 24px;
   --desktop-toggle-switch-knob-width: 38px;
-  --desktop-toggle-switch-track-height: var(--desktop-global-height);
-  --desktop-toggle-switch-track-width: 64px;
+  --desktop-toggle-switch-track-height: 26px;
+  --desktop-toggle-switch-track-width: 62px;
 }
 :where([data-theme="desktop"], [data-theme="desktop"] *)[data-size="xl"] {
   --desktop-arrow-button-font-size: 13px;
@@ -269,7 +269,7 @@
   --desktop-button-radius: 1000px;
   --desktop-checkboxes-height-checkmark: 11.300000190734863px;
   --desktop-checkboxes-radius: 6.5px;
-  --desktop-checkboxes-width: var(--desktop-radio-button-width);
+  --desktop-checkboxes-width: 20px;
   --desktop-checkboxes-width-checkmark: 11.720000267028809px;
   --desktop-color-well-height: 36px;
   --desktop-color-well-width: 72px;
@@ -287,12 +287,12 @@
   --desktop-fields-inset-left: 10px;
   --desktop-fields-inset-right: 10px;
   --desktop-fields-leading-search-glyph: 15px;
-  --desktop-global-font-size: 13px;
-  --desktop-global-height: 36px;
-  --desktop-global-radius: 9px;
+  --desktop-global-font-size: 14px;
+  --desktop-global-height: 40px;
+  --desktop-global-radius: 20px;
   --desktop-menu-font-size: 13px;
   --desktop-menu-font-size-symbol: 13px;
-  --desktop-menu-height: 24px;
+  --desktop-menu-height: 32px;
   --desktop-menu-inset-bottom-header: 4px;
   --desktop-menu-inset-left-header: 20px;
   --desktop-menu-inset-top-header: 5px;
@@ -326,6 +326,6 @@
   --desktop-toggle-switch-knob-clicked-width: 73px;
   --desktop-toggle-switch-knob-height: 30px;
   --desktop-toggle-switch-knob-width: 47px;
-  --desktop-toggle-switch-track-height: var(--desktop-global-height);
-  --desktop-toggle-switch-track-width: 80px;
+  --desktop-toggle-switch-track-height: 26px;
+  --desktop-toggle-switch-track-width: 62px;
 }

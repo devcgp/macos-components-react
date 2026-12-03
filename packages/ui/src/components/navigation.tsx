@@ -1,11 +1,13 @@
 import { Menu, MenuButton, MenuItems, MenuItem, Popover as HeadlessPopover, PopoverButton, PopoverPanel, Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react'
 import { useState, type ReactNode } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 
 export type MenuAction = { id: string; label: string; disabled?: boolean; onSelect: () => void }
 
-export function DropdownMenu({ label, actions }: { label: string; actions: MenuAction[] }) {
+export function DropdownMenu({ label, actions, icon, disabled }: { label: string; actions: MenuAction[]; icon?: ReactNode; disabled?: boolean }) {
   return <Menu>
-    <MenuButton className="desktop-menu-trigger">{label}</MenuButton>
+    <MenuButton className="desktop-menu-trigger" data-icon-trigger={icon != null || undefined} disabled={disabled} aria-label={icon != null ? label : undefined}>{icon ?? label}{icon != null && <FontAwesomeIcon icon={faChevronDown} aria-hidden="true"/>}</MenuButton>
     <MenuItems anchor="bottom start" className="desktop-menu">
       <MenuActions actions={actions}/>
     </MenuItems>

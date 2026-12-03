@@ -62,9 +62,9 @@ The control uses the fixed Medium Desktop tokens and has no public `size` prop.
 
 | Specification | Current implementation |
 | --- | --- |
-| Visual box | `16 × 16 CSS px` |
+| Visual box | `20 × 20 CSS px` |
 | Corner radius | `5.5px` |
-| Minimum label row height | `24px` |
+| Minimum label row height | `28px` |
 | Box-to-label gap | `8px` |
 | Visual checkmark width / height | `9.31px / 8.93px` |
 
@@ -197,7 +197,7 @@ All preview and component styles must consume the **current Desktop Design Token
 
 | Category | Token / style | Current use |
 | --- | --- | --- |
-| Checkbox size | `--desktop-checkbox-size` | 16px visual box |
+| Checkbox size | `--desktop-checkbox-size` | 20px visual box |
 | Checkbox radius | `--desktop-checkbox-radius` | 5.5px corners |
 | Checkmark | `--desktop-checkbox-mark-width`, `--desktop-checkbox-mark-height` | SVG check dimensions |
 | Neutral surface | `--desktop-control` | Unchecked background |
@@ -209,11 +209,11 @@ All preview and component styles must consume the **current Desktop Design Token
 | Hover | `--desktop-button-hover` | Unchecked hover background (currently reused) |
 | Pressed | `--desktop-button-pressed`, `--desktop-accent-pressed` | Pressed feedback |
 | Typography | `--desktop-type-body-regular-*` | Label typography |
-| Layout | `--desktop-global-height`, `--desktop-gap` | 24px minimum row height, 8px gap |
+| Layout | `--desktop-size-sm`, `--desktop-gap` | 28px minimum row height, 8px gap |
 
 Desktop CSS variables control appearance. The root `.dark` class sets the site theme. A preview card follows it until you choose an appearance for that card.
 
-**Source classification:** Apple HIG informs interaction and accessibility principles. The 16px box and 5.5px corners come from the project’s Medium Desktop tokens and third-party measured references, not officially certified Apple Desktop geometry.
+The visual box size follows Glisse 1.0.2.
 
 ## References
 

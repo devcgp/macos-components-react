@@ -7,7 +7,7 @@ test('renders token scopes and typography from the active CSS on mobile', async 
 
   const sample = page.locator('.desktop-token-sample')
   const control = sample.locator('.desktop-token-control')
-  await expect(control).toHaveCSS('height', '24px')
+  await expect(control).toHaveCSS('height', '32px')
   const sizes = ['mini', 'small', 'medium', 'large', 'xl'] as const
   expect(await page.getByRole('combobox', { name: 'Size', exact: true }).locator('option').evaluateAll(options =>
     options.map(option => (option as HTMLOptionElement).value),
@@ -15,9 +15,9 @@ test('renders token scopes and typography from the active CSS on mobile', async 
   await page.getByRole('combobox', { name: 'Size', exact: true }).selectOption('xl')
   await page.getByRole('combobox', { name: 'Appearance', exact: true }).selectOption('dark')
   await page.getByRole('combobox', { name: 'Context', exact: true }).selectOption('over-glass')
-  await expect(control).toHaveCSS('height', '36px')
+  await expect(control).toHaveCSS('height', '40px')
   await expect(sample).toHaveCSS('background-color', 'rgb(30, 30, 30)')
-  await expect(sample.getByText('80px')).toBeVisible()
+  await expect(sample.getByText('62px')).toBeVisible()
   expect(await sample.evaluate(element =>
     getComputedStyle(element).getPropertyValue('--desktop-context-is-over-glass').trim(),
   )).toBe('1')

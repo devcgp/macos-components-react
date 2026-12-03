@@ -12,7 +12,7 @@
 
 ## Sizes
 
-常规最小宽 24px。
+常规最小宽 40px。
 
 ## Variants
 
@@ -51,7 +51,7 @@ export function Example() {
 
 ## Design Specifications
 
-常规最小宽 24px。
+常规最小宽 40px。
 
 当前为网页实现规格，官方节点与各状态参数仍待逐项核对。
 

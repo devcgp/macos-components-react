@@ -23,13 +23,13 @@ Button 用于保存、取消或删除等单次操作。
 
 | 尺寸 | 高度 | 圆角 | 横向内边距 | 字号 |
 | --- | ---: | --- | ---: | --- |
-| `mini` | 16px | 4px | 7px | 10px |
-| `small` | 20px | 5px | 10px | 11px |
-| `regular` | 24px | 6px | 16px | 13px |
-| `large` | 28px | 胶囊形（999px） | 16px | 13px |
-| `xl` | 36px | 胶囊形（999px） | 16px | 13px |
+| `sm` | 28px | 14px | 12px | 13px |
+| `md` | 32px | 16px | 14px | 13px |
+| `lg` | 40px | 20px | 16px | 14px |
 
-默认展示 Medium，对应 Button API 的 `size="regular"`。表中数值为当前 CSS 像素值。按钮宽度由内容决定。
+默认使用 `lg`。兼容别名为 `mini` / `small` → `sm`、`regular` → `md`、`large` / `xl` → `lg`。
+
+纯图标按钮的宽度等于所选尺寸档的高度。前置图标为 20 px，与文字间隔 8 px。
 
 ## Variants
 
@@ -52,7 +52,7 @@ Button 用于保存、取消或删除等单次操作。
 | 禁用 | 使用原生 `disabled` |
 | 加载 | `loading` 禁用按钮并设置 `aria-busy` |
 
-加载中的可见提示由调用方通过 `children` 提供。应用可以使用原生 ARIA 属性 `aria-pressed` 来实现切换按钮语义。
+加载时图标位置显示转圈指示器，文字标签继续显示。需要切换语义时使用 `aria-pressed`。
 
 ## Behavior
 
@@ -74,7 +74,8 @@ Button 用于保存、取消或删除等单次操作。
 | 属性 | 类型 | 默认值 | 用途 |
 | --- | --- | --- | --- |
 | `variant` | `'neutral' \| 'accent' \| 'destructive'` | `'neutral'` | 外观 |
-| `size` | `'mini' \| 'small' \| 'regular' \| 'large' \| 'xl'` | `'regular'` | 尺寸 |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'lg'` | 尺寸 |
+| `icon` | `ReactNode` | — | 可选的 20 px 前置图标 |
 | `loading` | `boolean` | `false` | 停用按钮并设置忙碌状态 |
 | `disabled` | `boolean` | `false` | 原生禁用 |
 | `className` | `string` | `''` | 追加到基础类名 |
@@ -107,7 +108,7 @@ export function SaveButton() {
 ```tsx
 import { Button } from '@cgpdesktopui/ui'
 
-const sizes = ['mini', 'small', 'regular', 'large', 'xl'] as const
+const sizes = ['sm', 'md', 'lg'] as const
 
 export function ButtonSizes() {
   return (
@@ -157,13 +158,13 @@ export function ButtonVariants() {
 
 ### 原生对照 · AppKit Push
 
-样本为 macOS 27.2.1（26B131）的 `NSButton`，使用 `push` 外框样式和 `Save` 标签。浅色与深色的 `mini / small / regular / large` 拟合高度均为 **16 / 20 / 24 / 28 pt**，与网页四档 CSS 高度数值一致。CGP 的 `xl` 尚未建立对应样本。
+样本为 macOS 27.2.1（26B131）的 `NSButton`，使用 `push` 外框样式和 `Save` 标签。浅色与深色的 `mini / small / regular / large` 拟合高度均为 **16 / 20 / 24 / 28 pt**，，供 Glisse 网页尺寸对照。
 
 #### Regular
 
 | 检查项 | 当前 CGP CSS | macOS 27 原生基准 |
 | --- | --- | --- |
-| 布局高度 | 24 CSS px | 拟合高度 24 pt，拟合宽度 54 pt |
+| 布局高度 | 40 CSS px | 拟合高度 24 pt，拟合宽度 54 pt |
 | 可见轮廓圆角 | 6 CSS px | 待测 |
 | 横向内边距 | 单侧 16 CSS px | 待测 |
 | 标签 | 标称字号 13 CSS px | 配置字号 13 pt，渲染基线待测 |

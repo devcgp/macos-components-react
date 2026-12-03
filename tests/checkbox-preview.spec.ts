@@ -59,7 +59,7 @@ test('uses fixed Medium tokens and shows native hover, press, focus, and disable
   await expect(disabledUnchecked.locator('+ span svg')).toHaveCSS('opacity', '0')
 
   await states.evaluate(card => { card.dataset.size = 'mini' })
-  await expect(box).toHaveCSS('width', '16px')
+  await expect(box).toHaveCSS('width', '20px')
   await expect(box).toHaveCSS('border-radius', '5.5px')
   await expect(box).toHaveCSS('background-color', 'rgba(0, 0, 0, 0.05)')
   const labelText = states.getByText('Default', { exact: true })

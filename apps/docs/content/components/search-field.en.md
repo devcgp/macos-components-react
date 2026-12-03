@@ -4,6 +4,8 @@
 
 Find items within the current scope.
 
+`controlSize` supports `sm`, `md`, and `lg` (28 / 32 / 40 px). The default is `lg`.
+
 ## Anatomy
 
 Magnifier and search input.
@@ -12,7 +14,7 @@ Magnifier and search input.
 
 ## Sizes
 
-Regular is a 24px-high pill.
+Regular is a 40px-high pill.
 
 ## Variants
 
@@ -51,7 +53,7 @@ export function Example() {
 
 ## Design Specifications
 
-Regular is a 24px-high pill.
+Regular is a 40px-high pill.
 
 These values describe the web implementation. Verification against official nodes and individual states is pending.
 

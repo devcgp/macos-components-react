@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faFileLines, faFolder, faStar, faTrashCan } from '@fortawesome/free-regular-svg-icons'
-import { Sidebar } from '@cgpdesktopui/ui'
+import { Sidebar, Window } from '@cgpdesktopui/ui'
 import '@cgpdesktopui/ui/styles.css'
 
 export const navigationLabels = {
@@ -34,17 +34,18 @@ export function SidebarNavigation({ labels = navigationLabels }: { labels?: type
   const current = groups.flatMap(group => group.items).find(item => item.id === selected)?.label
 
   return (
-    <div data-theme="desktop" style={{ width: '100%', minWidth: 0, display: 'grid', gap: 'var(--desktop-gap)' }}>
-      <div style={{ padding: 'calc(var(--desktop-gap) * 2)', borderRadius: 'var(--desktop-window-radius)',
-        background: 'linear-gradient(135deg, var(--desktop-accents-yellow), var(--desktop-accents-green))' }}>
-        <div style={{ width: 'var(--desktop-sidebar-width)', maxWidth: '100%', overflow: 'hidden',
-          borderRadius: 'var(--desktop-control-radius)', background: 'var(--desktop-content-surface)' }}>
-          <h4 style={{ padding: 'calc(var(--desktop-gap) * 2)', fontSize: 'var(--desktop-title)', fontWeight: 600 }}>{labels.title}</h4>
+    <Window title={labels.title} data-theme="desktop">
+      <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+        <div style={{ flex: '0 0 var(--desktop-sidebar-width)', maxWidth: '100%',
+          background: 'var(--desktop-sidebar-surface)' }}>
           <Sidebar label={labels.navigation} groups={groups} selected={selected} collapsed={collapsed} onSelect={setSelected}
             onToggle={id => setCollapsed(previous => previous.includes(id) ? previous.filter(group => group !== id) : [...previous, id])}/>
         </div>
+        <div style={{ flex: '1 1 calc(var(--desktop-sidebar-width) / 2)', minWidth: 0,
+          padding: 'calc(var(--desktop-gap) * 2)', overflowWrap: 'anywhere' }}>
+          <output>{labels.current}: {current}</output>
+        </div>
       </div>
-      <output style={{ overflowWrap: 'anywhere' }}>{labels.current}: {current}</output>
-    </div>
+    </Window>
   )
 }

@@ -4,6 +4,8 @@
 
 Increase or decrease a numeric value in steps.
 
+`size` supports `sm`, `md`, and `lg` (28 / 32 / 40 px). The default is `md`.
+
 ## Anatomy
 
 Increment, decrement and optional value display.

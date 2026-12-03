@@ -60,3 +60,5 @@ These values describe the web implementation. Verification against official node
 ## References
 
 [Apple HIG · Slider](https://developer.apple.com/design/human-interface-guidelines/sliders)
+
+The slider control is 40 px high.

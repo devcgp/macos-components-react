@@ -11,6 +11,8 @@
 
 Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应用提供当前选中项并处理导航。
 
+用 `rowSize="sm"` 或 `rowSize="lg"` 选择最小高 24 或 46 px 的条目，默认 30 px。
+
 ## Anatomy
 
 当前组件的真实结构：
@@ -36,7 +38,7 @@ Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应
 | 卡片 | Preview 目标 | 核心交互 |
 | --- | --- | --- |
 | **Sidebar Navigation** | Notes 标题、Favorites / Folders 分组、图标与渐变背景 | 点击条目切换当前项；下方显示所选集合 |
-| **Sidebar Groups** | 两个以上分组，呈现展开与折叠 | 点击组标题独立展开/折叠；显示箭头与 `aria-expanded` |
+| **Sidebar Groups** | 两个以上分组，呈现展开与折叠 | 点击组标题独立展开/折叠；显示箭头与 `aria-expanded` 和 `aria-controls` |
 | **Sidebar States** | Current / Hover / Pressed / Focus / Expanded / Collapsed | 通过真实鼠标与键盘操作检查；不能假装存在独立 `disabled` 状态 |
 | **Sidebar in Window** | Sidebar 与窗口内容并排，观察尺寸与适配 | 独立主题切换；窄宽度下验证现有容器布局，不添加虚构响应式 API |
 
@@ -48,16 +50,16 @@ Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应
 
 | 项目 | 当前值 | 来源 |
 | --- | --- | --- |
-| 默认侧栏宽度 Token | `220px` | `--desktop-sidebar-width`，由父窗口布局使用 |
-| 导航项目最小行高 | `24px` | `--desktop-sidebar-row-height` |
-| 导航行圆角 | `5px` | `--desktop-sidebar-row-radius` |
-| 侧栏内边距 / 行水平内边距 | `8px` | `--desktop-sidebar-inset` |
-| 分组间距 | `16px` | `--desktop-sidebar-group-gap` |
-| 图标占位宽度 | `16px` | `.desktop-sidebar-icon` |
-| 分组标题最小高度 | `19px` | `--desktop-sidebar-heading-height` |
-| 分组标题与项目间距 | `4px` | `.desktop-sidebar-heading` |
+| 默认侧栏宽度 Token | `240px` | `--desktop-sidebar-width`，由父窗口布局使用 |
+| 导航项目最小行高 | `30px` | `--desktop-sidebar-row-height` |
+| 导航行圆角 | `8px` | `--desktop-sidebar-row-radius` |
+| 侧栏内容内边距 / 行水平内边距 | `10px` / `8px` | `--desktop-sidebar-content-padding` / `--desktop-sidebar-inset` |
+| 分组间距 | `14px` | `--desktop-sidebar-group-gap` |
+| 图标占位宽度 | `18px` | `--desktop-sidebar-icon-size` |
+| 分组标题最小高度 | `24px` | `--desktop-sidebar-heading-height` |
+| 项目间距 | `2px` | `--desktop-sidebar-item-gap` |
 
-`220px` 是父窗口的默认参考宽度。示例以 Token 设定宽度并限制为容器可用宽度；窗口卡片空间不足时允许内容换行。
+`240px` 是父窗口的默认参考宽度。示例以 Token 设定宽度并限制为容器可用宽度；窗口卡片空间不足时允许内容换行。
 
 ## Variants
 
@@ -214,7 +216,7 @@ Notes 标题、渐变背景与选中内容由示例组合。宽度引用 `--desk
 
 ### 原生对照 · AppKit 来源列表
 
-macOS 27.2.1（26B131）样本使用 `NSTableView.Style.sourceList`，包含一个分组标题与两个导航项。浅色和深色下，`rect(ofRow:)` 测得标题行 **19 pt**、导航行 **24 pt**，选中行同为 24 pt。CGP 对应的最小高度为 19 和 24 CSS px。
+macOS 27.2.1（26B131）样本使用 `NSTableView.Style.sourceList`，包含一个分组标题与两个导航项。浅色和深色下，`rect(ofRow:)` 测得标题行 **19 pt**、导航行 **24 pt**，选中行同为 24 pt。CGP 对应的最小高度为 24 和 30 CSS px。
 
 选中态轮廓与配色、图标尺寸、缩进、圆角和分组间距仍待渲染对照。在项目根目录运行 `xcrun swift packages/ui/tools/native/measure-sidebar.swift light` 或传入 `dark` 可复测行高。
 

@@ -27,13 +27,13 @@ The current `size` prop supports the following five values:
 
 | Size | Control height | Border radius | Horizontal padding | Font size |
 | --- | ---: | --- | --- | --- |
-| `mini` | 16px | 4px | 7px | 10px |
-| `small` | 20px | 5px | 10px | 11px |
-| `regular` | 24px | 6px | 16px | 13px |
-| `large` | 28px | Pill (`999px`) | 16px | 13px |
-| `xl` | 36px | Pill (`999px`) | 16px | 13px |
+| `sm` | 28px | 14px | 12px | 13px |
+| `md` | 32px | 16px | 14px | 13px |
+| `lg` | 40px | 20px | 16px | 14px |
 
-**Default size** is Medium, exposed as `size="regular"` in the Button API. Dimensions describe current CSS px values, not official Apple measurements. Button width is content-dependent; no fixed width prop is defined.
+Default: `lg`. Compatibility aliases: `mini` / `small` → `sm`, `regular` → `md`, `large` / `xl` → `lg`.
+
+An icon-only button is square at its selected size. A leading icon is 20 px with an 8 px gap to the label.
 
 ## Variants
 
@@ -83,7 +83,8 @@ The current `destructive` style is **not** a solid red filled button. No `outlin
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `variant` | `'neutral' \| 'accent' \| 'destructive'` | `'neutral'` | Visual treatment |
-| `size` | `'mini' \| 'small' \| 'regular' \| 'large' \| 'xl'` | `'regular'` | Visual size |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'lg'` | Visual size |
+| `icon` | `ReactNode` | — | Optional 20 px leading icon |
 | `loading` | `boolean` | `false` | Disables control and sets `aria-busy`; no automatic spinner |
 | `disabled` | `boolean` | Native default (`false`) | Native disabled behavior |
 | `className` | `string` | `''` | Appended to `desktop-button` class |
@@ -118,7 +119,7 @@ All sizes:
 ```tsx
 import { Button } from '@cgpdesktopui/ui'
 
-const sizes = ['mini', 'small', 'regular', 'large', 'xl'] as const
+const sizes = ['sm', 'md', 'lg'] as const
 
 export function ButtonSizes() {
   return (
@@ -176,13 +177,13 @@ The table below records independent AppKit measurements. The remaining appearanc
 
 ### Native comparison · AppKit Push
 
-The sample is an `NSButton` on macOS 27.2.1 (26B131) with the `push` bezel and a `Save` label. Fitting heights for `mini / small / regular / large` are **16 / 20 / 24 / 28 pt** in both appearances, matching the numeric heights of the four web sizes. The CGP `xl` size is pending a matching native sample.
+The sample is an `NSButton` on macOS 27.2.1 (26B131) with the `push` bezel and a `Save` label. Fitting heights for `mini / small / regular / large` are **16 / 20 / 24 / 28 pt** in both appearances, recorded as a native comparison for the Glisse sizing baseline.
 
 #### Regular
 
 | Check | Current CGP CSS | macOS 27 baseline |
 | --- | --- | --- |
-| Layout height | 24 CSS px | 24 pt fitting height, 54 pt fitting width |
+| Layout height | 40 CSS px | 24 pt fitting height, 54 pt fitting width |
 | Visible corners | 6 CSS px radius | Pending |
 | Horizontal padding | 16 CSS px per side | Pending |
 | Label | 13 CSS px nominal font size | 13 pt configured font size, rendered baseline pending |

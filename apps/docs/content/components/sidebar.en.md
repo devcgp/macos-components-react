@@ -11,6 +11,8 @@
 
 Use Sidebar to navigate grouped collections, folders, or settings categories. The app provides the current selection and handles navigation.
 
+Use `rowSize="sm"` or `rowSize="lg"` for 24 or 46 px minimum rows. The default is 30 px.
+
 ## Anatomy
 
 The current implementation renders:
@@ -34,7 +36,7 @@ The documentation site's React renderer inserts real interactive examples into t
 | Card | Preview content | Interaction |
 | --- | --- | --- |
 | **Sidebar Navigation** | Notes title, Favorites / Folders groups, icons and system-color gradient | Selecting a row updates the highlighted item and collection output |
-| **Sidebar Groups** | At least two independently expandable groups | Group headers toggle expansion and `aria-expanded` |
+| **Sidebar Groups** | At least two independently expandable groups | Group headers toggle expansion and `aria-expanded` and `aria-controls` |
 | **Sidebar States** | Current, Hover, Pressed, Focus, Expanded, Collapsed | Verify states through real mouse/keyboard interactions; no invented disabled state |
 | **Sidebar in Window** | Sidebar alongside a content panel | Card-local theme switching and narrow layout checks; no fake responsive API |
 
@@ -46,16 +48,16 @@ The content panel/window wrapper belongs to the **example**, not to the Sidebar 
 
 | Metric | Current value | Source |
 | --- | --- | --- |
-| Default sidebar-width token | `220px` | `--desktop-sidebar-width`, consumed by a parent layout |
-| Minimum navigation row height | `24px` | `--desktop-sidebar-row-height` |
-| Row border radius | `5px` | `--desktop-sidebar-row-radius` |
+| Default sidebar-width token | `240px` | `--desktop-sidebar-width`, consumed by a parent layout |
+| Minimum navigation row height | `30px` | `--desktop-sidebar-row-height` |
+| Row border radius | `8px` | `--desktop-sidebar-row-radius` |
 | Sidebar and row horizontal inset | `8px` | `--desktop-sidebar-inset` |
-| Gap between groups | `16px` | `--desktop-sidebar-group-gap` |
-| Icon column width | `16px` | `.desktop-sidebar-icon` |
-| Group heading minimum height | `19px` | `--desktop-sidebar-heading-height` |
-| Heading bottom margin | `4px` | `.desktop-sidebar-heading` |
+| Gap between groups | `14px` | `--desktop-sidebar-group-gap` |
+| Icon column width | `18px` | `--desktop-sidebar-icon-size` |
+| Group heading minimum height | `24px` | `--desktop-sidebar-heading-height` |
+| Gap between menu rows | `2px` | `--desktop-sidebar-item-gap` |
 
-The parent layout uses `--desktop-sidebar-width` as its 220px reference and limits it to available space. The window example wraps the content when necessary.
+The parent layout uses `--desktop-sidebar-width` as its 240px reference and limits it to available space. The window example wraps the content when necessary.
 
 ## Variants
 
@@ -213,7 +215,7 @@ The example composes the Notes title, system-color gradient and selection output
 
 ### Native comparison · AppKit source list
 
-The macOS 27.2.1 (26B131) sample uses `NSTableView.Style.sourceList` with a group heading and two navigation rows. `rect(ofRow:)` reports a **19 pt** group heading and **24 pt** navigation rows in both appearances, including the selected row. CGP uses corresponding minimum heights of 19 and 24 CSS px.
+The macOS 27.2.1 (26B131) sample uses `NSTableView.Style.sourceList` with a group heading and two navigation rows. `rect(ofRow:)` reports a **19 pt** group heading and **24 pt** navigation rows in both appearances, including the selected row. CGP uses corresponding minimum heights of 24 and 30 CSS px.
 
 Selection outline and colors, icon size, indentation, corner radius, and group spacing are pending rendered comparison. Measurements can be reproduced with `xcrun swift packages/ui/tools/native/measure-sidebar.swift light` or `dark` from the repository root.
 

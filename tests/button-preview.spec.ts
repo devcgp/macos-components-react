@@ -4,16 +4,14 @@ test('shows all Button geometries and variants together', async ({ page }) => {
   await page.goto('/?lang=en#/desktop/button')
   const sizes = page.getByRole('region', { name: 'Button Sizes', exact: true })
   const geometry = [
-    ['Mini', '16px', '4px', '7px', '10px'],
-    ['Small', '20px', '5px', '10px', '11px'],
-    ['Medium', '24px', '6px', '16px', '13px'],
-    ['Large', '28px', '999px', '16px', '13px'],
-    ['XL', '36px', '999px', '16px', '13px'],
+    ['Small', 'sm', '28px', '14px', '12px', '13px'],
+    ['Medium', 'md', '32px', '16px', '14px', '13px'],
+    ['Large', 'lg', '40px', '20px', '16px', '14px'],
   ] as const
-  for (const [label, height, radius, padding, fontSize] of geometry) {
+  for (const [label, size, height, radius, padding, fontSize] of geometry) {
     const button = sizes.getByRole('button', { name: label, exact: true })
     await expect(button).toBeVisible()
-    await expect(button).toHaveAttribute('data-size', label === 'Medium' ? 'regular' : label.toLowerCase())
+    await expect(button).toHaveAttribute('data-size', size)
     await expect(button).toHaveCSS('height', height)
     await expect(button).toHaveCSS('border-radius', radius)
     await expect(button).toHaveCSS('padding-inline-start', padding)
@@ -24,7 +22,7 @@ test('shows all Button geometries and variants together', async ({ page }) => {
     const button = variants.getByRole('button', { name: label, exact: true })
     await expect(button).toBeVisible()
     await expect(button).toHaveAttribute('data-variant', label.toLowerCase())
-    await expect(button).toHaveAttribute('data-size', 'regular')
+    await expect(button).toHaveAttribute('data-size', 'lg')
   }
 })
 
@@ -38,6 +36,8 @@ test('exercises native hover, press, focus, keyboard activation, disabled and bu
   await expect(disabled).toBeDisabled()
   await expect(busy).toBeDisabled()
   await expect(busy).toHaveAttribute('aria-busy', 'true')
+  await expect(busy.locator('.desktop-button-spinner')).toBeVisible()
+  await expect(disabled).toHaveCSS('opacity', '0.35')
   await disabled.evaluate(button => (button as HTMLButtonElement).click())
   await busy.evaluate(button => (button as HTMLButtonElement).click())
   await expect(result).toHaveText('')
@@ -70,6 +70,8 @@ test('exercises native hover, press, focus, keyboard activation, disabled and bu
   const icon = page.getByRole('region', { name: 'IconButton', exact: true })
   const refresh = icon.getByRole('button', { name: 'Refresh', exact: true })
   await expect(refresh).toHaveAttribute('title', 'Refresh')
+  await expect(refresh).toHaveCSS('width', '40px')
+  await expect(refresh.locator('.desktop-button-icon')).toHaveCSS('width', '20px')
   await refresh.press('Enter')
   await expect(icon.locator('.preview-content output')).toHaveText('Refreshed')
 })
@@ -97,7 +99,7 @@ test('follows global appearance while keeping card views and copy actions indepe
   await expect(variants.getByRole('button', { name: 'Accent' })).toHaveCSS('background-color', 'rgb(0, 145, 255)')
 
   const snippets = [
-    ['Button Sizes', ['mini', 'small', 'regular', 'large', 'xl']],
+    ['Button Sizes', ['sm', 'md', 'lg']],
     ['Button Variants', ['neutral', 'accent', 'destructive']],
     ['Button States', ['disabled', 'loading', 'useState']],
     ['IconButton', ['IconButton', 'label={labels.refresh}']],

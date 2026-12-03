@@ -4,6 +4,8 @@
 
 Switch between a small set of views.
 
+`size` supports `sm`, `md`, and `lg` (28 / 32 / 40 px). The default is `md`.
+
 ## Anatomy
 
 Radio group and segment labels.

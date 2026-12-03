@@ -60,3 +60,5 @@ export function Example() {
 ## References
 
 [Apple HIG · Slider](https://developer.apple.com/design/human-interface-guidelines/sliders)
+
+滑块控件外框高 40 px。

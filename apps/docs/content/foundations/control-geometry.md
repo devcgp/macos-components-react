@@ -1,21 +1,14 @@
 # Control Geometry
 
-项目补充规范。常规 Button 与 TextField 高 24px，圆角 6px。不同控件使用各自的大小和状态规则。
+组件尺寸以 Glisse 1.0.2 为准，使用 CSS px。
 
-## 现有跨控件基线
+## 组件尺寸
 
-## 核心控件
-
-- Button 使用 16 / 20 / 24 / 28 / 36px 尺寸。常规左右内边距 16px，围绕焦点使用双层光环。
-- Text Field 常规高 24px，圆角 6px，单像素平面边框。浅色内容白，深色使用内容表面。
-- Checkbox 使用 16 × 16px 色盒与 5.5px 圆角，保留实际 HTML 复选框。
-- Switch 使用 54 × 24px 轨道、32 × 20px 滑块、2px 边距；开启后滑块移动 18px。
-- Radio 保留浏览器的表单与键盘语义。Slider 采用 6px 轨道和 20 × 16px 滑块。
-- Segmented Control 常规外框 24px，Pop-up Button 最小 84 × 24px、6px 圆角，菜单项至少 24px。
-
-## 桌面布局
-
-Sidebar 组间距 16px，行高 28px、圆角 5px、内缩 8px。组标题 11px，目录文字 13px。当前项使用灰色背景与 aria-current。Toolbar 示例最小高 52px，搜索宽 150px，窄容器允许换行。Window 的 16px 圆角与窗口层级使用网页实现。
+- Button、Text Field、Search Field、Select 提供 28 / 32 / 40 px，默认 40 px。
+- Segmented Control、Stepper 使用相同尺寸档，默认 32 px。
+- Checkbox 为 20 × 20 px，Switch 为 62 × 26 px，Slider 外框高 40 px。
+- 侧栏默认宽 240 px，导航条目最小高度为 24 / 30 / 46 px。
+- 工具栏尺寸按 macOS 27 Figma 节点设置：Medium 高 24 px、XL 高 36 px。菜单项最小高 32 px。
 
 ## 外观与材质
 

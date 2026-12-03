@@ -55,6 +55,10 @@ test('keeps the interactive preview usable and landing links within a narrow vie
 
 test('filters real resources, updates the inspector, and keeps component state local', async ({ page }) => {
   await page.goto('/en')
+  const demo = page.getByRole('region', { name: 'Desktop interface example' })
+  await demo.getByRole('button', { name: 'Design Guidelines' }).click()
+  await expect(demo.getByRole('link', { name: 'Download file' })).toHaveAttribute('href', '/downloads/design.en.md')
+
   const gallery = page.getByRole('region', { name: 'Try the components' })
   const toggle = gallery.getByRole('switch', { name: 'Sync library' })
   await toggle.press('Space')
@@ -64,9 +68,6 @@ test('filters real resources, updates the inspector, and keeps component state l
   await expect(slider).toHaveValue('101')
   await expect(gallery.getByRole('button', { name: 'Unavailable' })).toBeDisabled()
 
-  const demo = page.getByRole('region', { name: 'Desktop interface example' })
-  await demo.getByRole('button', { name: 'Design Guidelines' }).click()
-  await expect(demo.getByRole('link', { name: 'Download file' })).toHaveAttribute('href', '/downloads/design.en.md')
   const query = demo.getByRole('searchbox', { name: 'Search resources' })
   await query.fill('json')
   await expect(demo.getByRole('button', { name: 'Design Guidelines' })).toHaveCount(0)

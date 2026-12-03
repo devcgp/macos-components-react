@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('selects Notes collections and independently folds groups with native keyboard controls', async ({ page }) => {
   await page.goto('/?lang=en#/desktop/sidebar')
-  await expect(page.locator('.desktop-preview-card')).toHaveCount(4)
+  await expect(page.locator('.desktop-preview-card')).toHaveCount(5)
   const navigation = page.getByRole('region', { name: 'Sidebar Navigation', exact: true })
   const nav = navigation.getByRole('navigation', { name: 'Notes library' })
   await expect(nav.getByRole('button', { name: 'Starred', exact: true })).toHaveAttribute('aria-current', 'true')
@@ -13,15 +13,18 @@ test('selects Notes collections and independently folds groups with native keybo
   const folders = nav.getByRole('button', { name: 'Folders', exact: true })
   await folders.press('Space')
   await expect(folders).toHaveAttribute('aria-expanded', 'false')
+  const controlledId = await folders.getAttribute('aria-controls')
+  expect(controlledId).toBeTruthy()
+  await expect(nav.locator('ul[hidden]')).toHaveAttribute('id', controlledId!)
   await expect(personal).toHaveCount(0)
   await folders.press('Enter')
   await expect(personal).toHaveAttribute('aria-current', 'true')
   await expect(nav.locator('ul').first()).toHaveCSS('padding-left', '0px')
   await expect(nav.locator('ul').first()).toHaveCSS('list-style-type', 'none')
-  await expect(personal).toHaveCSS('height', '24px')
-  await expect(navigation.locator('.desktop-sidebar-heading').first()).toHaveCSS('height', '19px')
-  await expect(personal).toHaveCSS('border-radius', '5px')
-  await expect(personal.locator('svg')).toHaveCSS('width', '16px')
+  await expect(personal).toHaveCSS('height', '30px')
+  await expect(navigation.locator('.desktop-sidebar-heading').first()).toHaveCSS('height', '24px')
+  await expect(personal).toHaveCSS('border-radius', '8px')
+  await expect(personal.locator('svg')).toHaveCSS('width', '18px')
   await expect(folders.locator('svg')).toHaveCSS('width', '11px')
 
   const groups = page.getByRole('region', { name: 'Sidebar Groups', exact: true })
@@ -73,7 +76,7 @@ test('retains window selection while hiding the sidebar and wrapping at narrow w
   await page.goto('/?lang=en#/desktop/sidebar')
   const card = page.getByRole('region', { name: 'Sidebar in Window', exact: true })
   const nav = card.getByRole('navigation', { name: 'Window collections' })
-  await expect(nav).toHaveCSS('width', '220px')
+  await expect(nav).toHaveCSS('width', '240px')
   const longName = nav.getByRole('button', { name: 'Research, design references, and project notes' })
   const text = longName.locator('.desktop-sidebar-label')
   expect(await text.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true)
@@ -88,7 +91,7 @@ test('retains window selection while hiding the sidebar and wrapping at narrow w
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     const navigationCard = page.getByRole('region', { name: 'Sidebar Navigation', exact: true })
     await expect(navigationCard.locator('.preview-content')).toHaveCSS('padding-block-start', width <= 680 ? '32px' : '160px')
-    await expect(navigationCard.getByRole('navigation')).toHaveCSS('width', '220px')
+    await expect(navigationCard.getByRole('navigation')).toHaveCSS('width', '240px')
   }
 })
 
@@ -132,4 +135,17 @@ test('copies bilingual Sidebar examples and scopes appearance to each card', asy
       await card.getByRole('tab', { name: previewTab, exact: true }).click()
     }
   }
+})
+
+test('matches the three Paper sidebar densities and links their selection', async ({ page }) => {
+  await page.goto('/?lang=en#/desktop/sidebar')
+  const card = page.getByRole('region', { name: 'Sidebar Densities', exact: true })
+  for (const [name, height, heading] of [['Compact', 24, 39], ['Regular', 32, 43], ['Spacious', 36, 43]] as const) {
+    const nav = card.getByRole('navigation', { name, exact: true })
+    await expect(nav).toHaveCSS('width', '240px')
+    await expect(nav.getByRole('button', { name: 'Recents' })).toHaveCSS('height', height + 'px')
+    await expect(nav.getByRole('button', { name: 'Favorites' })).toHaveCSS('height', heading + 'px')
+  }
+  await card.getByRole('navigation', { name: 'Compact' }).getByRole('button', { name: 'Downloads' }).press('Enter')
+  await expect(card.getByRole('button', { name: 'Downloads' }).and(card.locator('[aria-current]'))).toHaveCount(3)
 })
