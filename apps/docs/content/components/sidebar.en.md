@@ -11,6 +11,8 @@
 
 Use Sidebar to navigate grouped collections, folders, or settings categories. The app provides the current selection and handles navigation.
 
+Use `rowSize="sm"` or `rowSize="lg"` for 24 or 46 px minimum rows. The default is 30 px. Use `density="compact"`, `"regular"`, or `"spacious"` for Paper row heights of 24, 32, or 36 px.
+
 ## Anatomy
 
 The current implementation renders:
@@ -33,10 +35,11 @@ The documentation site's React renderer inserts real interactive examples into t
 
 | Card | Preview content | Interaction |
 | --- | --- | --- |
-| **Sidebar Navigation** | Notes title, Favorites / Folders groups, icons and system-color gradient | Selecting a row updates the highlighted item and collection output |
-| **Sidebar Groups** | At least two independently expandable groups | Group headers toggle expansion and `aria-expanded` |
+| **Sidebar Navigation** | Notes window, Favorites / Folders groups, and icons | Selecting a row updates the highlighted item and collection output |
+| **Sidebar Groups** | At least two independently expandable groups | Group headers toggle expansion and `aria-expanded` and `aria-controls` |
 | **Sidebar States** | Current, Hover, Pressed, Focus, Expanded, Collapsed | Verify states through real mouse/keyboard interactions; no invented disabled state |
 | **Sidebar in Window** | Sidebar alongside a content panel | Card-local theme switching and narrow layout checks; no fake responsive API |
+| **Sidebar Densities** | Compact, regular, and spacious Paper variants | Selection and group expansion stay in sync across previews |
 
 The content panel/window wrapper belongs to the **example**, not to the Sidebar API. Do not invent `size`, `variant`, `collapsedWidth`, or `resizable` props.
 
@@ -46,16 +49,16 @@ The content panel/window wrapper belongs to the **example**, not to the Sidebar 
 
 | Metric | Current value | Source |
 | --- | --- | --- |
-| Default sidebar-width token | `220px` | `--desktop-sidebar-width`, consumed by a parent layout |
-| Minimum navigation row height | `24px` | `--desktop-sidebar-row-height` |
-| Row border radius | `5px` | `--desktop-sidebar-row-radius` |
+| Default sidebar-width token | `240px` | `--desktop-sidebar-width`, consumed by a parent layout |
+| Minimum navigation row height | `30px` | `--desktop-sidebar-row-height` |
+| Row border radius | `8px` | `--desktop-sidebar-row-radius` |
 | Sidebar and row horizontal inset | `8px` | `--desktop-sidebar-inset` |
-| Gap between groups | `16px` | `--desktop-sidebar-group-gap` |
-| Icon column width | `16px` | `.desktop-sidebar-icon` |
-| Group heading minimum height | `19px` | `--desktop-sidebar-heading-height` |
-| Heading bottom margin | `4px` | `.desktop-sidebar-heading` |
+| Gap between groups | `14px` | `--desktop-sidebar-group-gap` |
+| Icon column width | `18px` | `--desktop-sidebar-icon-size` |
+| Group heading minimum height | `24px` | `--desktop-sidebar-heading-height` |
+| Gap between menu rows | `2px` | `--desktop-sidebar-item-gap` |
 
-The parent layout uses `--desktop-sidebar-width` as its 220px reference and limits it to available space. The window example wraps the content when necessary.
+The parent layout uses `--desktop-sidebar-width` as its 240px reference and limits it to available space. The window example wraps the content when necessary.
 
 ## Variants
 
@@ -136,7 +139,7 @@ A controlled example using the current public API. The data and companion conten
 import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faFileLines, faFolder, faStar, faTrashCan } from '@fortawesome/free-regular-svg-icons'
-import { Sidebar } from '@cgpdesktopui/ui'
+import { Sidebar, Window } from '@cgpdesktopui/ui'
 import '@cgpdesktopui/ui/styles.css'
 
 export const navigationLabels = {
@@ -169,23 +172,26 @@ export function SidebarNavigation({ labels = navigationLabels }: { labels?: type
   const current = groups.flatMap(group => group.items).find(item => item.id === selected)?.label
 
   return (
-    <div data-theme="desktop" style={{ width: '100%', minWidth: 0, display: 'grid', gap: 'var(--desktop-gap)' }}>
-      <div style={{ padding: 'calc(var(--desktop-gap) * 2)', borderRadius: 'var(--desktop-window-radius)',
-        background: 'linear-gradient(135deg, var(--desktop-accents-yellow), var(--desktop-accents-green))' }}>
-        <div style={{ width: 'var(--desktop-sidebar-width)', maxWidth: '100%', overflow: 'hidden',
-          borderRadius: 'var(--desktop-control-radius)', background: 'var(--desktop-content-surface)' }}>
-          <h4 style={{ padding: 'calc(var(--desktop-gap) * 2)', fontSize: 'var(--desktop-title)', fontWeight: 600 }}>{labels.title}</h4>
-          <Sidebar label={labels.navigation} groups={groups} selected={selected} collapsed={collapsed} onSelect={setSelected}
-            onToggle={id => setCollapsed(previous => previous.includes(id) ? previous.filter(group => group !== id) : [...previous, id])}/>
+    <div data-theme="desktop" style={{ width: '100%', minWidth: 0 }}>
+      <Window title={labels.title}>
+        <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+          <div style={{ flex: '0 0 var(--desktop-sidebar-width)', maxWidth: '100%',
+            background: 'var(--desktop-sidebar-surface)' }}>
+            <Sidebar label={labels.navigation} groups={groups} selected={selected} collapsed={collapsed} onSelect={setSelected}
+              onToggle={id => setCollapsed(previous => previous.includes(id) ? previous.filter(group => group !== id) : [...previous, id])}/>
+          </div>
+          <div style={{ flex: '1 1 calc(var(--desktop-sidebar-width) / 2)', minWidth: 0,
+            padding: 'calc(var(--desktop-gap) * 2)', overflowWrap: 'anywhere' }}>
+            <output>{labels.current}: {current}</output>
+          </div>
         </div>
-      </div>
-      <output style={{ overflowWrap: 'anywhere' }}>{labels.current}: {current}</output>
+      </Window>
     </div>
   )
 }
 ```
 
-The example composes the Notes title, system-color gradient and selection output. Its width uses `--desktop-sidebar-width` with a container limit. Icons use the existing Font Awesome dependencies.
+The example uses Window to compose the Notes title bar, sidebar, and selection output. Its width uses `--desktop-sidebar-width` with a container limit. Icons use the existing Font Awesome dependencies.
 
 ## Design Specifications
 
@@ -213,7 +219,7 @@ The example composes the Notes title, system-color gradient and selection output
 
 ### Native comparison · AppKit source list
 
-The macOS 27.2.1 (26B131) sample uses `NSTableView.Style.sourceList` with a group heading and two navigation rows. `rect(ofRow:)` reports a **19 pt** group heading and **24 pt** navigation rows in both appearances, including the selected row. CGP uses corresponding minimum heights of 19 and 24 CSS px.
+The macOS 27.2.1 (26B131) sample uses `NSTableView.Style.sourceList` with a group heading and two navigation rows. `rect(ofRow:)` reports a **19 pt** group heading and **24 pt** navigation rows in both appearances, including the selected row. CGP uses corresponding minimum heights of 24 and 30 CSS px.
 
 Selection outline and colors, icon size, indentation, corner radius, and group spacing are pending rendered comparison. Measurements can be reproduced with `xcrun swift packages/ui/tools/native/measure-sidebar.swift light` or `dark` from the repository root.
 

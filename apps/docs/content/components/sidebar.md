@@ -11,6 +11,8 @@
 
 Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应用提供当前选中项并处理导航。
 
+用 `rowSize="sm"` 或 `rowSize="lg"` 选择最小高 24 或 46 px 的条目，默认 30 px。 使用 `density="compact"`、`"regular"` 或 `"spacious"` 可分别应用 24、32 或 36 px 的 Paper 行高。
+
 ## Anatomy
 
 当前组件的真实结构：
@@ -31,14 +33,15 @@ Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应
 
 由文档网站的 React 组件自动插入，不在 Markdown 中直接运行 JSX。每张卡片均使用真实 `Sidebar`，具备 **Preview / Code**、**Light / Dark** 两组互不干扰的 Tab，以及可复制的 React + TypeScript 示例。代码应能重现当前 Preview 体验。
 
-已接入四张卡片，第一张参考 Notes 示例的 Favorites / Folders 分组与系统黄色、绿色渐变背景：
+五张卡片涵盖窗口导航、分组、交互状态和条目密度。
 
 | 卡片 | Preview 目标 | 核心交互 |
 | --- | --- | --- |
-| **Sidebar Navigation** | Notes 标题、Favorites / Folders 分组、图标与渐变背景 | 点击条目切换当前项；下方显示所选集合 |
-| **Sidebar Groups** | 两个以上分组，呈现展开与折叠 | 点击组标题独立展开/折叠；显示箭头与 `aria-expanded` |
+| **Sidebar Navigation** | Notes 窗口、Favorites / Folders 分组与图标 | 点击条目切换当前项；右侧显示所选集合 |
+| **Sidebar Groups** | 两个以上分组，呈现展开与折叠 | 点击组标题独立展开/折叠；显示箭头与 `aria-expanded` 和 `aria-controls` |
 | **Sidebar States** | Current / Hover / Pressed / Focus / Expanded / Collapsed | 通过真实鼠标与键盘操作检查；不能假装存在独立 `disabled` 状态 |
 | **Sidebar in Window** | Sidebar 与窗口内容并排，观察尺寸与适配 | 独立主题切换；窄宽度下验证现有容器布局，不添加虚构响应式 API |
+| **Sidebar Densities** | Paper 的紧凑、标准与宽松密度 | 三种预览同步选中项和折叠状态 |
 
 **约束：**不为 Sidebar 添加虚构的 `size`、`variant`、`collapsedWidth`、`resizable` 等 Props。Preview 中的窗口和右侧内容只是**示例组合**，不是 Sidebar 内置元素。
 
@@ -48,16 +51,16 @@ Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应
 
 | 项目 | 当前值 | 来源 |
 | --- | --- | --- |
-| 默认侧栏宽度 Token | `220px` | `--desktop-sidebar-width`，由父窗口布局使用 |
-| 导航项目最小行高 | `24px` | `--desktop-sidebar-row-height` |
-| 导航行圆角 | `5px` | `--desktop-sidebar-row-radius` |
-| 侧栏内边距 / 行水平内边距 | `8px` | `--desktop-sidebar-inset` |
-| 分组间距 | `16px` | `--desktop-sidebar-group-gap` |
-| 图标占位宽度 | `16px` | `.desktop-sidebar-icon` |
-| 分组标题最小高度 | `19px` | `--desktop-sidebar-heading-height` |
-| 分组标题与项目间距 | `4px` | `.desktop-sidebar-heading` |
+| 默认侧栏宽度 Token | `240px` | `--desktop-sidebar-width`，由父窗口布局使用 |
+| 导航项目最小行高 | `30px` | `--desktop-sidebar-row-height` |
+| 导航行圆角 | `8px` | `--desktop-sidebar-row-radius` |
+| 侧栏内容内边距 / 行水平内边距 | `10px` / `8px` | `--desktop-sidebar-content-padding` / `--desktop-sidebar-inset` |
+| 分组间距 | `14px` | `--desktop-sidebar-group-gap` |
+| 图标占位宽度 | `18px` | `--desktop-sidebar-icon-size` |
+| 分组标题最小高度 | `24px` | `--desktop-sidebar-heading-height` |
+| 项目间距 | `2px` | `--desktop-sidebar-item-gap` |
 
-`220px` 是父窗口的默认参考宽度。示例以 Token 设定宽度并限制为容器可用宽度；窗口卡片空间不足时允许内容换行。
+`240px` 是父窗口的默认参考宽度。示例以 Token 设定宽度并限制为容器可用宽度；窗口卡片空间不足时允许内容换行。
 
 ## Variants
 
@@ -138,20 +141,20 @@ type SidebarGroup = {
 import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faFileLines, faFolder, faStar, faTrashCan } from '@fortawesome/free-regular-svg-icons'
-import { Sidebar } from '@cgpdesktopui/ui'
+import { Sidebar, Window } from '@cgpdesktopui/ui'
 import '@cgpdesktopui/ui/styles.css'
 
 export const navigationLabels = {
-  title: "备忘录",
-  navigation: "备忘录目录",
-  favorites: "收藏",
-  starred: "星标",
-  all: "所有备忘录",
-  folders: "文件夹",
-  work: "工作",
-  personal: "个人",
-  deleted: "最近删除",
-  current: "当前集合",
+  title: "Notes",
+  navigation: "Notes library",
+  favorites: "Favorites",
+  starred: "Starred",
+  all: "All Notes",
+  folders: "Folders",
+  work: "Work",
+  personal: "Personal",
+  deleted: "Recently Deleted",
+  current: "Selected collection",
 }
 
 export function SidebarNavigation({ labels = navigationLabels }: { labels?: typeof navigationLabels } = {}) {
@@ -171,23 +174,26 @@ export function SidebarNavigation({ labels = navigationLabels }: { labels?: type
   const current = groups.flatMap(group => group.items).find(item => item.id === selected)?.label
 
   return (
-    <div data-theme="desktop" style={{ width: '100%', minWidth: 0, display: 'grid', gap: 'var(--desktop-gap)' }}>
-      <div style={{ padding: 'calc(var(--desktop-gap) * 2)', borderRadius: 'var(--desktop-window-radius)',
-        background: 'linear-gradient(135deg, var(--desktop-accents-yellow), var(--desktop-accents-green))' }}>
-        <div style={{ width: 'var(--desktop-sidebar-width)', maxWidth: '100%', overflow: 'hidden',
-          borderRadius: 'var(--desktop-control-radius)', background: 'var(--desktop-content-surface)' }}>
-          <h4 style={{ padding: 'calc(var(--desktop-gap) * 2)', fontSize: 'var(--desktop-title)', fontWeight: 600 }}>{labels.title}</h4>
-          <Sidebar label={labels.navigation} groups={groups} selected={selected} collapsed={collapsed} onSelect={setSelected}
-            onToggle={id => setCollapsed(previous => previous.includes(id) ? previous.filter(group => group !== id) : [...previous, id])}/>
+    <div data-theme="desktop" style={{ width: '100%', minWidth: 0 }}>
+      <Window title={labels.title}>
+        <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+          <div style={{ flex: '0 0 var(--desktop-sidebar-width)', maxWidth: '100%',
+            background: 'var(--desktop-sidebar-surface)' }}>
+            <Sidebar label={labels.navigation} groups={groups} selected={selected} collapsed={collapsed} onSelect={setSelected}
+              onToggle={id => setCollapsed(previous => previous.includes(id) ? previous.filter(group => group !== id) : [...previous, id])}/>
+          </div>
+          <div style={{ flex: '1 1 calc(var(--desktop-sidebar-width) / 2)', minWidth: 0,
+            padding: 'calc(var(--desktop-gap) * 2)', overflowWrap: 'anywhere' }}>
+            <output>{labels.current}: {current}</output>
+          </div>
         </div>
-      </div>
-      <output style={{ overflowWrap: 'anywhere' }}>{labels.current}: {current}</output>
+      </Window>
     </div>
   )
 }
 ```
 
-Notes 标题、渐变背景与选中内容由示例组合。宽度引用 `--desktop-sidebar-width` 并限制在容器内；图标使用项目已有的 Font Awesome。
+示例使用 Window 组件组合 Notes 标题栏、侧栏与所选集合。宽度引用 `--desktop-sidebar-width` 并限制在容器内；图标使用项目已有的 Font Awesome。
 
 ## Design Specifications
 
@@ -214,7 +220,7 @@ Notes 标题、渐变背景与选中内容由示例组合。宽度引用 `--desk
 
 ### 原生对照 · AppKit 来源列表
 
-macOS 27.2.1（26B131）样本使用 `NSTableView.Style.sourceList`，包含一个分组标题与两个导航项。浅色和深色下，`rect(ofRow:)` 测得标题行 **19 pt**、导航行 **24 pt**，选中行同为 24 pt。CGP 对应的最小高度为 19 和 24 CSS px。
+macOS 27.2.1（26B131）样本使用 `NSTableView.Style.sourceList`，包含一个分组标题与两个导航项。浅色和深色下，`rect(ofRow:)` 测得标题行 **19 pt**、导航行 **24 pt**，选中行同为 24 pt。CGP 对应的最小高度为 24 和 30 CSS px。
 
 选中态轮廓与配色、图标尺寸、缩进、圆角和分组间距仍待渲染对照。在项目根目录运行 `xcrun swift packages/ui/tools/native/measure-sidebar.swift light` 或传入 `dark` 可复测行高。
 

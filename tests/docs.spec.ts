@@ -49,7 +49,7 @@ test('search, toggle appearance, and use keyboard controls', async ({ page }, in
   await folders.press('Enter')
   await sidebar.getByRole('button', { name: '工作' }).click()
   await expect(sidebar.getByRole('button', { name: '工作' })).toHaveAttribute('aria-current', 'true')
-  await expect(sidebar.getByRole('button', { name: '工作' })).toHaveCSS('height', '24px')
+  await expect(sidebar.getByRole('button', { name: '工作' })).toHaveCSS('height', '30px')
   await page.screenshot({path: info.outputPath('sidebar-light.png')})
   await page.getByRole('button', { name: '切换深色' }).click()
   await expect(page.locator('html')).toHaveClass('dark')
