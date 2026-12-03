@@ -12,7 +12,7 @@ Square button and icon.
 
 ## Sizes
 
-Small, Medium, and Large are 28, 32, and 40 px square. Large is the default.
+Regular has a minimum width of 40px.
 
 ## Variants
 
@@ -51,7 +51,7 @@ export function Example() {
 
 ## Design Specifications
 
-Small, Medium, and Large are 28, 32, and 40 px square. Large is the default.
+Regular has a minimum width of 40px.
 
 These values describe the web implementation. Verification against official nodes and individual states is pending.
 

@@ -1,13 +1,15 @@
+import type { ControlSize } from './button'
 import { useId, useState } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronDown, faChevronRight, faChevronUp } from '@fortawesome/free-solid-svg-icons'
 
-export function TextField({ label, className = '', ...props }: Omit<ComponentProps<'input'>, 'type'> & { label: string }) {
-  return <label className="desktop-field-label">{label}<input {...props} type="text" className={`desktop-text-input desktop-field-control ${className}`}/></label>
+export function TextField({ label, className = '', controlSize = 'lg', ...props }: Omit<ComponentProps<'input'>, 'type'> & { label: string; controlSize?: ControlSize }) {
+  return <label className="desktop-field-label">{label}<input {...props} type="text" data-size={controlSize} className={`desktop-text-input desktop-field-control ${className}`}/></label>
 }
 
-export function Stepper({ label, value, min, max, variant = 'inside', onChange, incrementLabel, decrementLabel }: {
+export function Stepper({ label, value, min, max, variant = 'inside', onChange, incrementLabel, decrementLabel, size = 'md' }: {
+  size?: ControlSize
   incrementLabel?: string
   decrementLabel?: string
   label: string
@@ -17,7 +19,7 @@ export function Stepper({ label, value, min, max, variant = 'inside', onChange, 
   variant?: 'none' | 'inside' | 'outside'
   onChange: (value: number) => void
 }) {
-  return <div className="desktop-stepper" data-variant={variant} role="group" aria-label={label}>
+  return <div className="desktop-stepper" data-size={size} data-variant={variant} role="group" aria-label={label}>
     {variant !== 'none' && <output aria-label={label}>{value}</output>}
     <div className="desktop-stepper-arrows">
       <button type="button" aria-label={incrementLabel ?? label + '：增加'} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))}><FontAwesomeIcon icon={faChevronUp} aria-hidden="true"/></button>

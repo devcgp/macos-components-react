@@ -1,3 +1,4 @@
+import type { ControlSize } from './button'
 import { useId, type ComponentProps } from 'react'
 import { Radio } from './controls'
 
@@ -5,8 +6,8 @@ export function TextArea({ label, className = '', ...props }: ComponentProps<'te
   return <label className="desktop-field-label">{label}<textarea {...props} className={`desktop-text-input desktop-textarea ${className}`}/></label>
 }
 
-export function Select({ label, className = '', ...props }: ComponentProps<'select'> & { label: string }) {
-  return <label className="desktop-field-label">{label}<select {...props} className={`desktop-text-input ${className}`}/></label>
+export function Select({ label, hideLabel = false, className = '', controlSize = 'lg', ...props }: ComponentProps<'select'> & { label: string; hideLabel?: boolean; controlSize?: ControlSize }) {
+  return <label className="desktop-field-label"><span className={hideLabel ? "sr-only" : undefined}>{label}</span><select {...props} data-size={controlSize} className={`desktop-text-input ${className}`}/></label>
 }
 
 export function RadioGroup({ label, options, value, defaultValue, onValueChange, disabled, name, className }: {

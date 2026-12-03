@@ -85,7 +85,7 @@ While loading, a spinner replaces the icon or appears before the label.
 | `variant` | `'neutral' \| 'accent' \| 'destructive'` | `'neutral'` | Visual treatment |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'lg'` | Visual size |
 | `icon` | `ReactNode` | — | Optional 20 px leading icon |
-| `loading` | `boolean` | `false` | Disables control and sets `aria-busy`; shows a spinner |
+| `loading` | `boolean` | `false` | Disables control and sets `aria-busy`; no automatic spinner |
 | `disabled` | `boolean` | Native default (`false`) | Native disabled behavior |
 | `className` | `string` | `''` | Appended to `desktop-button` class |
 | `children` | `ReactNode` | — | Button content |
@@ -184,7 +184,7 @@ The sample is an `NSButton` on macOS 27.2.1 (26B131) with the `push` bezel and a
 | Check | Current CGP CSS | macOS 27 baseline |
 | --- | --- | --- |
 | Layout height | 40 CSS px | 24 pt fitting height, 54 pt fitting width |
-| Visible corners | 20 CSS px radius | Pending |
+| Visible corners | 6 CSS px radius | Pending |
 | Horizontal padding | 16 CSS px per side | Pending |
 | Label | 14 CSS px nominal font size | 13 pt configured font size, rendered baseline pending |
 | Color | Neutral and accent roles in light and dark | Native state and background comparison pending |

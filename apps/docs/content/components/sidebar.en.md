@@ -11,7 +11,7 @@
 
 Use Sidebar to navigate grouped collections, folders, or settings categories. The app provides the current selection and handles navigation.
 
-Use `rowSize="sm"` or `rowSize="lg"` for 24 or 46 px minimum rows. The default is 30 px. Use `density="compact"`, `"regular"`, or `"spacious"` for Paper row heights of 24, 32, or 36 px.
+Use `rowSize="sm"` or `rowSize="lg"` for 24 or 46 px minimum rows. The default is 30 px.
 
 ## Anatomy
 
@@ -35,7 +35,7 @@ The documentation site's React renderer inserts real interactive examples into t
 
 | Card | Preview content | Interaction |
 | --- | --- | --- |
-| **Sidebar Navigation** | Notes window, Favorites / Folders groups, and icons | Selecting a row updates the highlighted item and collection output |
+| **Sidebar Navigation** | Notes title, Favorites / Folders groups, icons and system-color gradient | Selecting a row updates the highlighted item and collection output |
 | **Sidebar Groups** | At least two independently expandable groups | Group headers toggle expansion and `aria-expanded` and `aria-controls` |
 | **Sidebar States** | Current, Hover, Pressed, Focus, Expanded, Collapsed | Verify states through real mouse/keyboard interactions; no invented disabled state |
 | **Sidebar in Window** | Sidebar alongside a content panel | Card-local theme switching and narrow layout checks; no fake responsive API |

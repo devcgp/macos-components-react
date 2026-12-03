@@ -1,21 +1,14 @@
 # Control Geometry
 
-Project specification. Regular Button and Text Field are 24px high with 6px corners. Other components define their own geometry and states.
+Component dimensions follow Glisse 1.0.2 and use CSS pixels.
 
-## Existing cross-control baseline
+## Component sizes
 
-## Core controls
-
-- Button sizes are 16, 20, 24, 28 and 36px. Regular horizontal padding is 16px. Focus uses a two-layer ring.
-- Regular Text Field is 24px high with a 6px radius and a flat 1px border. The light surface is white; dark uses the content surface token.
-- Checkbox is 16 × 16px with a 5.5px radius and retains a native HTML checkbox.
-- Switch uses a 54 × 24px track and a 32 × 20px thumb inset by 2px. The thumb moves 18px when enabled.
-- Radio retains browser form and keyboard semantics. Slider uses a 6px track and a 20 × 16px thumb.
-- Regular Segmented Control is 24px high. Pop-up Button is at least 84 × 24px with a 6px radius. Menu items are at least 24px high.
-
-## Desktop layout
-
-Sidebar uses a 16px group gap, 28px rows, 5px corners and 8px insets. Group titles are 11px and item labels are 13px. The current item uses a gray background and aria-current. The Toolbar example is at least 52px high with a 150px search field and wraps in narrow containers. Window uses a 16px radius and web-based layering.
+- Button, Text Field, Search Field and Select offer 28 / 32 / 40 px and default to 40 px.
+- Segmented Control and Stepper use the same sizes and default to 32 px.
+- Checkbox is 20 × 20 px, Switch is 62 × 26 px, and Slider is 40 px high.
+- The default sidebar is 240 px wide. Menu row minimums are 24 / 30 / 46 px.
+- Toolbar dimensions follow the macOS 27 Figma nodes: Medium 24 px and XL 36 px. Menu items are at least 32 px high.
 
 ## Appearance and materials
 

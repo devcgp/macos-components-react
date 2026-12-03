@@ -158,14 +158,14 @@ export function ButtonVariants() {
 
 ### 原生对照 · AppKit Push
 
-样本为 macOS 27.2.1（26B131）的 `NSButton`，使用 `push` 外框样式和 `Save` 标签。浅色与深色的 `mini / small / regular / large` 拟合高度均为 **16 / 20 / 24 / 28 pt**，供 Glisse 网页尺寸对照。
+样本为 macOS 27.2.1（26B131）的 `NSButton`，使用 `push` 外框样式和 `Save` 标签。浅色与深色的 `mini / small / regular / large` 拟合高度均为 **16 / 20 / 24 / 28 pt**，，供 Glisse 网页尺寸对照。
 
 #### 大号（默认）
 
 | 检查项 | 当前 CGP CSS | macOS 27 原生基准 |
 | --- | --- | --- |
 | 布局高度 | 40 CSS px | 拟合高度 24 pt，拟合宽度 54 pt |
-| 可见轮廓圆角 | 20 CSS px | 待测 |
+| 可见轮廓圆角 | 6 CSS px | 待测 |
 | 横向内边距 | 单侧 16 CSS px | 待测 |
 | 标签 | 标称字号 14 CSS px | 配置字号 13 pt，渲染基线待测 |
 | 配色 | 浅深色下的中性与强调语义色 | 待按状态与背景对照 |

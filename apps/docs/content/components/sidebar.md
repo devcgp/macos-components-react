@@ -11,7 +11,7 @@
 
 Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应用提供当前选中项并处理导航。
 
-用 `rowSize="sm"` 或 `rowSize="lg"` 选择最小高 24 或 46 px 的条目，默认 30 px。 使用 `density="compact"`、`"regular"` 或 `"spacious"` 可分别应用 24、32 或 36 px 的 Paper 行高。
+用 `rowSize="sm"` 或 `rowSize="lg"` 选择最小高 24 或 46 px 的条目，默认 30 px。
 
 ## Anatomy
 
@@ -37,7 +37,7 @@ Sidebar 用于切换分组导航中的收藏集、文件夹或设置类别。应
 
 | 卡片 | Preview 目标 | 核心交互 |
 | --- | --- | --- |
-| **Sidebar Navigation** | Notes 窗口、Favorites / Folders 分组与图标 | 点击条目切换当前项；右侧显示所选集合 |
+| **Sidebar Navigation** | Notes 标题、Favorites / Folders 分组、图标与渐变背景 | 点击条目切换当前项；下方显示所选集合 |
 | **Sidebar Groups** | 两个以上分组，呈现展开与折叠 | 点击组标题独立展开/折叠；显示箭头与 `aria-expanded` 和 `aria-controls` |
 | **Sidebar States** | Current / Hover / Pressed / Focus / Expanded / Collapsed | 通过真实鼠标与键盘操作检查；不能假装存在独立 `disabled` 状态 |
 | **Sidebar in Window** | Sidebar 与窗口内容并排，观察尺寸与适配 | 独立主题切换；窄宽度下验证现有容器布局，不添加虚构响应式 API |

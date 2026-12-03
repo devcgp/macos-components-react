@@ -5,12 +5,28 @@ export function TrafficLights() {
 }
 
 export function TitleBar({ title, actions }: { title: string; actions?: ReactNode }) {
-  return <div className="desktop-title-bar"><TrafficLights/><strong>{title}</strong>{actions}</div>
+  return <div className="desktop-title-bar">
+    <TrafficLights/>
+    <strong className="desktop-title-bar-title">{title}</strong>
+    {actions != null && <div className="desktop-title-bar-actions">{actions}</div>}
+  </div>
 }
 
-export function Window({ title, toolbar, children }: { title: string; toolbar?: ReactNode; children: ReactNode }) {
-  return <section className="desktop-window" aria-label={title}>
-    <TitleBar title={title}/>{toolbar}{children}
+type WindowProps = Omit<ComponentProps<'section'>, 'title'> & {
+  title: string
+  titleActions?: ReactNode
+  toolbar?: ReactNode
+  footer?: ReactNode
+}
+
+export function Window({
+  title, titleActions, toolbar, footer, children, className = '', 'aria-label': label = title, ...props
+}: WindowProps) {
+  return <section {...props} className={`desktop-window ${className}`} aria-label={label}>
+    <TitleBar title={title} actions={titleActions}/>
+    {toolbar}
+    <div className="desktop-window-body">{children}</div>
+    {footer != null && <footer className="desktop-window-footer">{footer}</footer>}
   </section>
 }
 

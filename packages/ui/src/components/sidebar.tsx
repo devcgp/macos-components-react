@@ -1,3 +1,4 @@
+import type { ControlSize } from './button'
 import { useId, type ReactNode } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons'
@@ -10,7 +11,7 @@ export type SidebarDensity = 'compact' | 'regular' | 'spacious'
 export function Sidebar({ groups, selected, collapsed, onSelect, onToggle, label = "图库目录", rowSize, density }: {
   label?: string
   density?: SidebarDensity
-  rowSize?: 'sm' | 'lg'
+  rowSize?: Exclude<ControlSize, 'md'>
   groups: SidebarGroup[]
   selected: string
   collapsed: string[]

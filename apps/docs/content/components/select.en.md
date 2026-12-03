@@ -4,6 +4,8 @@
 
 Choose one value from a fixed list.
 
+`controlSize` supports `sm`, `md`, and `lg` (28 / 32 / 40 px). The default is `lg`.
+
 ## Anatomy
 
 Label and native select.

@@ -12,6 +12,8 @@ Text Field 是 macOS 风格的**单行纯文本输入控件**，用于编辑文�
 
 **实现依据：**组件导出自 `AdditionalControls.tsx`；`type` 强制为 `text`；`label` 为必填字符串；其余继承原生 `input` 属性，但不允许覆盖 `type`。不要将项目建议误写为现有 Props。
 
+`controlSize` 支持 `sm`、`md` 和 `lg`（28 / 32 / 40 px），默认 `lg`。
+
 ## Anatomy
 
 | 部位 | 源码 / 样式 | 作用 |
@@ -48,12 +50,12 @@ Text Field 是 macOS 风格的**单行纯文本输入控件**，用于编辑文�
 
 | 参数 | 当前 CSS 规格 | 依据 |
 | --- | --- | --- |
-| 高度 | `24px` | `--desktop-control-height` |
-| 圆角 | `6px` | `--desktop-control-radius` |
+| 高度 | `40px` | `--desktop-control-height` |
+| 圆角 | `20px` | 组件高度的一半 |
 | 左内边距 | `8px` | `.desktop-field-control.desktop-text-input` |
 | 右内边距 | `4px` | `.desktop-field-control.desktop-text-input` |
 | 边框 | `1px` | `--desktop-field-border` |
-| 正文字号 | `13px` | `--desktop-regular-type` |
+| 正文字号 | `14px` | `--desktop-component-font` |
 | 标签与输入间距 | `8px` | `--desktop-gap` |
 
 以上为项目当前 CSS/Web 规范，不宣称直接测量自 Apple 官方 macOS 27 Figma 节点。不要为 Mini/Small/Large 创建假的组件变体。
@@ -209,8 +211,8 @@ export function FolderForm() {
 
 | Token | 用途 |
 | --- | --- |
-| `--desktop-control-height` | 输入框高度，24px |
-| `--desktop-control-radius` | 外轮廓圆角，6px |
+| `--desktop-control-height` | 输入框高度，40px |
+| 组件高度的一半 | 外轮廓圆角，20px |
 | `--desktop-field-border` | 1px 轮廓线颜色 |
 | `--desktop-content-surface` | 输入框背景 |
 | `--desktop-label` | 输入文本及标签颜色 |
@@ -222,7 +224,7 @@ export function FolderForm() {
 
 使用 `@cgpdesktopui/ui/styles.css`；将控件放入 `data-theme="desktop"` 容器。全站外观由根元素的 `.dark` 管理。Live Preview 默认跟随全站外观，每张卡片可通过 `data-appearance` 独立切换输入框与卡片的主题。
 
-**来源等级：**布局与几何取自当前项目 Web CSS；24px / 6px 与第三方 Desktop 视觉规格对照。不是 Apple 官方 Figma 直接测量数据。
+尺寸依据 Glisse 1.0.2。
 
 **设计审查重点：**输入框背景色、边框对比度、禁用可读性、focus ring、中文与英文标签长度、窄容器下的溢出处理。新增或调整 CSS 必须复用 Token，不建立新的硬编码配色体系。
 

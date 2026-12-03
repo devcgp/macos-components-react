@@ -4,6 +4,8 @@
 
 在当前范围内查找内容。
 
+`controlSize` 支持 `sm`、`md` 和 `lg`（28 / 32 / 40 px），默认 `lg`。
+
 ## Anatomy
 
 放大镜和搜索输入。
@@ -12,7 +14,7 @@
 
 ## Sizes
 
-常规高 24px，胶囊形。
+常规高 40px，胶囊形。
 
 ## Variants
 
@@ -51,7 +53,7 @@ export function Example() {
 
 ## Design Specifications
 
-常规高 24px，胶囊形。
+常规高 40px，胶囊形。
 
 当前为网页实现规格，官方节点与各状态参数仍待逐项核对。
 

@@ -4,6 +4,8 @@
 
 从有限选项中选择一个值。
 
+`controlSize` 支持 `sm`、`md` 和 `lg`（28 / 32 / 40 px），默认 `lg`。
+
 ## Anatomy
 
 标签和原生 select。

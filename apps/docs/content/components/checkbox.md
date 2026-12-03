@@ -62,9 +62,9 @@ Checkbox（复选框）用于开启或关闭一个**独立的选择项**，也�
 
 | 项目 | 当前实现 |
 | --- | --- |
-| 视觉色盒 | `16 × 16 CSS px` |
+| 视觉色盒 | `20 × 20 CSS px` |
 | 圆角 | `5.5px` |
-| 最小标签行高 | `24px` |
+| 最小标签行高 | `28px` |
 | 色盒和标签间距 | `8px` |
 | 对勾 SVG 视觉宽 / 高 | `9.31px / 8.93px` |
 
@@ -197,7 +197,7 @@ export function DisabledCheckboxes() {
 
 | 类别 | Token / 样式 | 当前用途 |
 | --- | --- | --- |
-| Checkbox Size | `--desktop-checkbox-size` | 视觉色盒 16px |
+| Checkbox Size | `--desktop-checkbox-size` | 视觉色盒 20px |
 | Checkbox Radius | `--desktop-checkbox-radius` | 色盒圆角 5.5px |
 | Checkmark | `--desktop-checkbox-mark-width`、`--desktop-checkbox-mark-height` | 对勾尺寸 |
 | Neutral Surface | `--desktop-control` | 未选中背景 |
@@ -209,11 +209,11 @@ export function DisabledCheckboxes() {
 | Hover | `--desktop-button-hover` | 未选中状态悬停反馈（当前实现复用） |
 | Pressed | `--desktop-button-pressed`、`--desktop-accent-pressed` | 按下反馈 |
 | Typography | `--desktop-type-body-regular-*` | 当前标签排印 |
-| Layout | `--desktop-global-height`、`--desktop-gap` | 24px 最小行高、8px 间距 |
+| Layout | `--desktop-size-sm`、`--desktop-gap` | 28px 最小行高、8px 间距 |
 
 主题由 Desktop CSS 变量控制。根元素的 `.dark` 设置全局外观。预览卡片默认跟随全站主题，手动切换后使用卡片中选定的外观。
 
-**来源分级**：Apple HIG 用于交互与可访问性原则；色盒 16px / 圆角 5.5px 来自项目采用的 Medium Desktop Tokens，亦有第三方测量参考，不能称作 Apple 已认证的 Desktop 精确规格。
+色盒尺寸依据 Glisse 1.0.2。
 
 ## References
 

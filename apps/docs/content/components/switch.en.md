@@ -12,7 +12,7 @@ Label, track and translucent thumb.
 
 ## Sizes
 
-54 × 24px track and 32 × 20px thumb.
+62 × 26px track and 32 × 22px thumb.
 
 ## Variants
 
@@ -53,8 +53,8 @@ export function Example() {
 
 | Property | Implementation | Evidence |
 | --- | --- | --- |
-| Track | 54 × 24 CSS px with a 12px radius | Third-party reference and browser measurements |
-| Thumb | 32 × 20 CSS px, 2px inset and 18px travel | Third-party dimensions and web geometry |
+| Track | 62 × 26 CSS px with a 13px radius | Glisse 1.0.2 |
+| Thumb | 32 × 22 CSS px, 2px inset and 26px travel | Third-party dimensions and web geometry |
 | Light and dark | Translucent white thumb at 87% / 85%; active track uses the theme accent | Third-party color reference and project theme |
 | States | On, off, disabled and keyboard focus. Toggle with Space or the label. | Native HTML semantics and web styling |
 

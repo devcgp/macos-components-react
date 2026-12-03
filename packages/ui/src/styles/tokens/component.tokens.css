@@ -10,7 +10,7 @@
   --desktop-kit-subcomponent-stroke-source: rgba(0, 0, 0, .4);
   --desktop-kit-link-source: rgba(152, 204, 255, 1);
   --desktop-kit-image-source: img;
-  --desktop-checkbox-size-token: var(--desktop-checkboxes-width);
+  --desktop-checkbox-size-token: 20px;
   --desktop-checkbox-radius-token: var(--desktop-checkboxes-radius);
   --desktop-checkbox-size: var(--desktop-checkbox-size-token);
   --desktop-checkbox-radius: var(--desktop-checkbox-radius-token);

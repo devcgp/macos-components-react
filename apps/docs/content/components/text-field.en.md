@@ -12,6 +12,8 @@ Text Field is a **single-line plain-text input** styled for the macOS-inspired U
 
 **Implementation boundary:** `TextField` is exported from `AdditionalControls.tsx`; `label` is required; the input `type` is always `text`. Other native input props are forwarded, except `type`. Do not document proposed features as existing props.
 
+`controlSize` supports `sm`, `md`, and `lg` (28 / 32 / 40 px). The default is `lg`.
+
 ## Anatomy
 
 | Part | Implementation | Purpose |
@@ -48,12 +50,12 @@ The field uses one visual size, **Regular**. The native numeric `size` attribute
 
 | Dimension | Current CSS specification | Source |
 | --- | --- | --- |
-| Height | `24px` | `--desktop-control-height` |
-| Corner radius | `6px` | `--desktop-control-radius` |
-| Left padding | `8px` | `.desktop-field-control.desktop-text-input` |
-| Right padding | `4px` | `.desktop-field-control.desktop-text-input` |
+| Height | `40px` | `--desktop-control-height` |
+| Corner radius | `20px` | Half the control height |
+| Left padding | `16px` | `.desktop-field-control.desktop-text-input` |
+| Right padding | `16px` | `.desktop-field-control.desktop-text-input` |
 | Border | `1px` | `--desktop-field-border` |
-| Text size | `13px` | `--desktop-regular-type` |
+| Text size | `14px` | `--desktop-component-font` |
 | Label/input gap | `8px` | `--desktop-gap` |
 
 These measurements describe the current project's CSS/web implementation, not verified measurements from an official Apple macOS 27 Figma asset. Do not invent Mini/Small/Large variants.
@@ -207,8 +209,8 @@ Validation text and submit button are application-level example content, not Tex
 
 | Token | Role |
 | --- | --- |
-| `--desktop-control-height` | Input height, 24px |
-| `--desktop-control-radius` | Corner radius, 6px |
+| `--desktop-control-height` | Input height, 40px |
+| Half the control height | Corner radius, 20px |
 | `--desktop-field-border` | 1px border color |
 | `--desktop-content-surface` | Input background |
 | `--desktop-label` | Input and label text |
@@ -220,7 +222,7 @@ Validation text and submit button are application-level example content, not Tex
 
 Import `@cgpdesktopui/ui/styles.css` and render within a `data-theme="desktop"` container. The root `.dark` class controls the site theme. Live Preview cards follow it by default and use `data-appearance` when a card's theme is selected.
 
-**Source classification:** dimensions derive from the current web CSS and third-party comparisons; there is no verified measurement of the official Apple macOS 27 Figma component.
+Geometry follows Glisse 1.0.2.
 
 Review background/border contrast, disabled legibility, focus ring, long translated labels, narrow layout and overflow. CSS changes should reuse Desktop semantic tokens, not introduce hard-coded color values.
 
