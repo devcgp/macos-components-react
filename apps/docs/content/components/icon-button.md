@@ -12,7 +12,7 @@
 
 ## Sizes
 
-常规最小宽 24px。
+小号、中号和大号分别为 28、32 和 40 px 的正方形，默认大号。
 
 ## Variants
 
@@ -51,7 +51,7 @@ export function Example() {
 
 ## Design Specifications
 
-常规最小宽 24px。
+小号、中号和大号分别为 28、32 和 40 px 的正方形，默认大号。
 
 当前为网页实现规格，官方节点与各状态参数仍待逐项核对。
 

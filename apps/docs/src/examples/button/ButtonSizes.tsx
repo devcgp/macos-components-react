@@ -2,11 +2,9 @@ import { Button } from '@cgpdesktopui/ui'
 import '@cgpdesktopui/ui/styles.css'
 
 const sizes = [
-  ['mini', 'Mini'],
-  ['small', 'Small'],
-  ['regular', 'Medium'],
-  ['large', 'Large'],
-  ['xl', 'XL'],
+  ['sm', 'Small'],
+  ['md', 'Medium'],
+  ['lg', 'Large'],
 ] as const
 
 export function ButtonSizes() {
