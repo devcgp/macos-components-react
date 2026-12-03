@@ -39,6 +39,7 @@ The documentation site's React renderer inserts real interactive examples into t
 | **Sidebar Groups** | At least two independently expandable groups | Group headers toggle expansion and `aria-expanded` and `aria-controls` |
 | **Sidebar States** | Current, Hover, Pressed, Focus, Expanded, Collapsed | Verify states through real mouse/keyboard interactions; no invented disabled state |
 | **Sidebar in Window** | Sidebar alongside a content panel | Card-local theme switching and narrow layout checks; no fake responsive API |
+| **Sidebar Densities** | Compact, regular, and spacious Paper variants | Selection and group expansion stay in sync across previews |
 
 The content panel/window wrapper belongs to the **example**, not to the Sidebar API. Do not invent `size`, `variant`, `collapsedWidth`, or `resizable` props.
 
@@ -138,7 +139,7 @@ A controlled example using the current public API. The data and companion conten
 import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faFileLines, faFolder, faStar, faTrashCan } from '@fortawesome/free-regular-svg-icons'
-import { Sidebar } from '@cgpdesktopui/ui'
+import { Sidebar, Window } from '@cgpdesktopui/ui'
 import '@cgpdesktopui/ui/styles.css'
 
 export const navigationLabels = {
@@ -171,23 +172,26 @@ export function SidebarNavigation({ labels = navigationLabels }: { labels?: type
   const current = groups.flatMap(group => group.items).find(item => item.id === selected)?.label
 
   return (
-    <div data-theme="desktop" style={{ width: '100%', minWidth: 0, display: 'grid', gap: 'var(--desktop-gap)' }}>
-      <div style={{ padding: 'calc(var(--desktop-gap) * 2)', borderRadius: 'var(--desktop-window-radius)',
-        background: 'linear-gradient(135deg, var(--desktop-accents-yellow), var(--desktop-accents-green))' }}>
-        <div style={{ width: 'var(--desktop-sidebar-width)', maxWidth: '100%', overflow: 'hidden',
-          borderRadius: 'var(--desktop-control-radius)', background: 'var(--desktop-content-surface)' }}>
-          <h4 style={{ padding: 'calc(var(--desktop-gap) * 2)', fontSize: 'var(--desktop-title)', fontWeight: 600 }}>{labels.title}</h4>
-          <Sidebar label={labels.navigation} groups={groups} selected={selected} collapsed={collapsed} onSelect={setSelected}
-            onToggle={id => setCollapsed(previous => previous.includes(id) ? previous.filter(group => group !== id) : [...previous, id])}/>
+    <div data-theme="desktop" style={{ width: '100%', minWidth: 0 }}>
+      <Window title={labels.title}>
+        <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+          <div style={{ flex: '0 0 var(--desktop-sidebar-width)', maxWidth: '100%',
+            background: 'var(--desktop-sidebar-surface)' }}>
+            <Sidebar label={labels.navigation} groups={groups} selected={selected} collapsed={collapsed} onSelect={setSelected}
+              onToggle={id => setCollapsed(previous => previous.includes(id) ? previous.filter(group => group !== id) : [...previous, id])}/>
+          </div>
+          <div style={{ flex: '1 1 calc(var(--desktop-sidebar-width) / 2)', minWidth: 0,
+            padding: 'calc(var(--desktop-gap) * 2)', overflowWrap: 'anywhere' }}>
+            <output>{labels.current}: {current}</output>
+          </div>
         </div>
-      </div>
-      <output style={{ overflowWrap: 'anywhere' }}>{labels.current}: {current}</output>
+      </Window>
     </div>
   )
 }
 ```
 
-The example composes the Notes title, system-color gradient and selection output. Its width uses `--desktop-sidebar-width` with a container limit. Icons use the existing Font Awesome dependencies.
+The example uses Window to compose the Notes title bar, sidebar, and selection output. Its width uses `--desktop-sidebar-width` with a container limit. Icons use the existing Font Awesome dependencies.
 
 ## Design Specifications
 

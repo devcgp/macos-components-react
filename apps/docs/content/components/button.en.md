@@ -17,13 +17,13 @@ The current implementation comprises:
 3. **Appearance** — `data-variant` and `data-size` attributes select CSS rules.
 4. **Focus ring** — CSS `:focus-visible` treatment.
 
-Optional icon layout is available via the separately exported `IconButton` wrapper. A standalone `icon` prop is **not** implemented on `Button`.
+Use `icon` for a leading icon. Use `IconButton` for an icon-only action.
 
 ## Live Preview
 
 ## Sizes
 
-The current `size` prop supports the following five values:
+The current `size` prop supports the following three values:
 
 | Size | Control height | Border radius | Horizontal padding | Font size |
 | --- | ---: | --- | --- | --- |
@@ -57,7 +57,7 @@ The current `destructive` style is **not** a solid red filled button. No `outlin
 | Loading | Supported through `loading`; disables the button and sets `aria-busy` |
 | Selected | Not part of the default Button API; do not advertise as a built-in state |
 
-**Note:** `loading` does not currently render a spinner automatically. Consumers can provide their own visible content. `aria-pressed` can be forwarded as a native ARIA attribute when implementing an application-specific toggle button, but that does not make a built-in `selected` variant.
+While loading, a spinner replaces the icon or appears before the label.
 
 ## Behavior
 
@@ -158,7 +158,7 @@ export function ButtonVariants() {
 
 | Category | Implemented specification |
 | --- | --- |
-| Geometry | See five size rules above; width is content-based |
+| Geometry | See three size rules above; width is content-based |
 | Typography | Project font stack `--desktop-font`; size-specific CSS for Mini / Small |
 | Neutral surface | `--desktop-control` |
 | Foreground | `--desktop-label` |
@@ -179,14 +179,14 @@ The table below records independent AppKit measurements. The remaining appearanc
 
 The sample is an `NSButton` on macOS 27.2.1 (26B131) with the `push` bezel and a `Save` label. Fitting heights for `mini / small / regular / large` are **16 / 20 / 24 / 28 pt** in both appearances, recorded as a native comparison for the Glisse sizing baseline.
 
-#### Regular
+#### Large (default)
 
 | Check | Current CGP CSS | macOS 27 baseline |
 | --- | --- | --- |
 | Layout height | 40 CSS px | 24 pt fitting height, 54 pt fitting width |
 | Visible corners | 6 CSS px radius | Pending |
 | Horizontal padding | 16 CSS px per side | Pending |
-| Label | 13 CSS px nominal font size | 13 pt configured font size, rendered baseline pending |
+| Label | 14 CSS px nominal font size | 13 pt configured font size, rendered baseline pending |
 | Color | Neutral and accent roles in light and dark | Native state and background comparison pending |
 
 ## References
