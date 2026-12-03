@@ -13,11 +13,14 @@
   --desktop-border: var(--desktop-fills-secondary);
   --desktop-menu: #f8f8f8;
   --desktop-label: var(--desktop-text-primary);
-  --desktop-sidebar-row-height: 24px;
-  --desktop-sidebar-heading-height: 19px;
-  --desktop-sidebar-row-radius: 5px;
+  --desktop-sidebar-row-height: 30px;
+  --desktop-sidebar-heading-height: 24px;
+  --desktop-sidebar-row-radius: 8px;
   --desktop-sidebar-inset: 8px;
-  --desktop-sidebar-group-gap: 16px;
+  --desktop-sidebar-group-gap: 14px;
+  --desktop-sidebar-content-padding: 10px;
+  --desktop-sidebar-item-gap: 2px;
+  --desktop-sidebar-icon-size: 18px;
   --desktop-toolbar-height: 52px;
   --desktop-toolbar-search-width: 150px;
 }
@@ -91,44 +94,99 @@
 .desktop-window-demo[data-sidebar="false"] { grid-template-columns: minmax(0, 1fr); }
 .desktop-sidebar {
   min-width: 0;
-  padding: var(--desktop-sidebar-inset);
+  padding: var(--desktop-sidebar-content-padding);
   border-inline-end: 1px solid var(--desktop-separator);
   background: var(--desktop-sidebar-surface);
   color: var(--desktop-label);
   font: var(--desktop-body)/16px var(--desktop-font);
 }
 .desktop-sidebar-group + .desktop-sidebar-group { margin-top: var(--desktop-sidebar-group-gap); }
-.desktop-sidebar-row {
+.desktop-sidebar-menu:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--desktop-sidebar-item-gap); }
+.desktop-sidebar-row, .desktop-sidebar-heading {
   display: flex;
+  box-sizing: border-box;
   width: 100%;
   align-items: center;
-  gap: 6px;
-  min-height: var(--desktop-sidebar-row-height);
-  padding-inline: var(--desktop-sidebar-inset);
-  border-radius: var(--desktop-sidebar-row-radius);
+  border: 0;
+  background: transparent;
+  font: inherit;
   text-align: start;
   cursor: default;
 }
+.desktop-sidebar-row {
+  gap: 8px;
+  min-height: var(--desktop-sidebar-row-height);
+  padding: 4px var(--desktop-sidebar-inset);
+  border-radius: var(--desktop-sidebar-row-radius);
+  font-weight: 500;
+}
 .desktop-sidebar-heading {
-  justify-content: space-between;
-  min-height: var(--desktop-sidebar-heading-height);
-  margin-bottom: 4px;
+  gap: 4px;
+  height: var(--desktop-sidebar-heading-height);
+  padding: 0 var(--desktop-sidebar-inset);
+  border-radius: 6px;
   color: var(--desktop-text-secondary);
   font-size: var(--desktop-caption);
   font-weight: 600;
 }
+.desktop-sidebar[data-density] {
+  --desktop-sidebar-content-padding: 0 10px 10px;
+  --desktop-sidebar-group-gap: 0px;
+  --desktop-sidebar-item-gap: 0px;
+  --desktop-sidebar-row-height: 32px;
+  --desktop-sidebar-heading-height: 43px;
+  --desktop-sidebar-density-font: 13px;
+  --desktop-sidebar-icon-slot: 24px;
+  --desktop-sidebar-density-icon: 13px;
+  --desktop-sidebar-heading-insets: 18px 9px;
+}
+.desktop-sidebar[data-density="compact"] {
+  --desktop-sidebar-row-height: 24px;
+  --desktop-sidebar-heading-height: 39px;
+  --desktop-sidebar-density-font: 11px;
+  --desktop-sidebar-density-icon: 11px;
+  --desktop-sidebar-heading-insets: 17px 8px;
+}
+.desktop-sidebar[data-density="spacious"] {
+  --desktop-sidebar-row-height: 36px;
+  --desktop-sidebar-icon-slot: 28px;
+  --desktop-sidebar-density-icon: 15px;
+}
+.desktop-sidebar[data-density] .desktop-sidebar-row {
+  gap: 4px;
+  padding: 0 6px 0 4px;
+  font-size: var(--desktop-sidebar-density-font);
+}
+.desktop-sidebar[data-density] .desktop-sidebar-heading {
+  padding-block: var(--desktop-sidebar-heading-insets);
+  font-size: var(--desktop-sidebar-density-font);
+  font-weight: 700;
+}
+.desktop-sidebar[data-density] .desktop-sidebar-icon {
+  flex-basis: var(--desktop-sidebar-icon-slot);
+}
+.desktop-sidebar[data-density] .desktop-sidebar-icon > svg {
+  width: var(--desktop-sidebar-density-icon);
+  height: var(--desktop-sidebar-density-icon);
+}
+.desktop-sidebar-heading .desktop-sidebar-label { flex: 1; }
 .desktop-sidebar .desktop-sidebar-heading > svg { width: var(--desktop-caption); height: var(--desktop-caption); flex: none; }
-.desktop-sidebar-heading[aria-expanded="true"] svg { transform: rotate(90deg); }
+.desktop-sidebar-heading[aria-expanded="true"] svg { rotate: 90deg; }
+@media (hover: hover) and (pointer: fine) {
+  .desktop-sidebar-heading[aria-expanded="true"]:not(:hover, :focus-visible) > svg { opacity: 0; }
+}
 .desktop-sidebar-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.desktop-sidebar-icon { display: grid; flex: 0 0 calc(var(--desktop-gap) * 2); place-items: center; color: var(--desktop-accent); }
-.desktop-sidebar .desktop-sidebar-icon > svg { width: calc(var(--desktop-gap) * 2); height: calc(var(--desktop-gap) * 2); }
+.desktop-sidebar-icon { display: grid; flex: 0 0 var(--desktop-sidebar-icon-size); place-items: center; color: var(--desktop-accent); }
+.desktop-sidebar .desktop-sidebar-icon > svg { width: var(--desktop-sidebar-icon-size); height: var(--desktop-sidebar-icon-size); }
 .desktop-sidebar-row:hover { background: var(--desktop-fills-tertiary); }
 .desktop-sidebar-row:active { background: var(--desktop-fills-primary); }
-.desktop-sidebar-row[aria-current] { background: var(--desktop-selection); font-weight: 600; }
-.desktop-sidebar-row:focus-visible, .desktop-toolbar-group button:focus-visible {
+.desktop-sidebar-row[aria-current] { background: var(--desktop-selection); }
+.desktop-sidebar-row:focus-visible, .desktop-sidebar-heading:focus-visible, .desktop-toolbar-group button:focus-visible {
   outline: 2px solid var(--desktop-accent);
   outline-offset: -2px;
 }
+.desktop-sidebar-row[data-size="sm"] { min-height: 24px; padding-block: 2px; font-size: 12px; }
+.desktop-sidebar-row[data-size="lg"] { gap: 10px; min-height: 46px; padding-block: 6px; border-radius: 10px; }
 .desktop-window-demo svg { width: 15px; height: 15px; flex: none; }
 .desktop-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; min-height: var(--desktop-toolbar-height); border-bottom: 1px solid var(--desktop-separator); background: var(--desktop-toolbar-surface); }
 .desktop-toolbar-title { display: grid; }
@@ -185,7 +243,7 @@
   --desktop-body: 13px;
   --desktop-caption: 11px;
   --desktop-gap: 8px;
-  --desktop-sidebar-width: 220px;
+  --desktop-sidebar-width: 240px;
   --desktop-window-surface: #f6f6f6;
   --desktop-content-surface: #fff;
   --desktop-toolbar-surface: var(--desktop-window-surface);
